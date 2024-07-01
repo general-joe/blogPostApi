@@ -1,11 +1,14 @@
 import express, { Express, Request, Response } from "express";
 import dotenv from "dotenv";
+import appRouter from "./routes";
 
 dotenv.config();
 
 const app: Express = express();
 const port = process.env.PORT || 3000;
+app.use(express.json());
 
+app.use("/api", appRouter);
 app.get("/", (req: Request, res: Response) => {
   res.send("Express + TypeScript Server");
 });
