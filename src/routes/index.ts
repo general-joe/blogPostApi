@@ -1,6 +1,20 @@
-import { Router } from "express";
-const appRouter = Router();
-import indexRouter from "./v1/index"
-appRouter.use("/v1", indexRouter)
+import express from "express";
 
-export default appRouter;
+import {
+        getAllReactionsHandler,
+        getReactionByIdHandler,
+        createReactionHandler,
+        updateReactionHandler,
+        deleteReactionHandler,
+} from '../controllers/reaction.controllers';
+
+const router = express.Router();
+
+router.get( '/', getAllReactionsHandler );
+router.get( '/:id', getReactionByIdHandler );
+router.post( '/', createReactionHandler );
+router.put( '/:id', updateReactionHandler );
+router.delete( '/:id', deleteReactionHandler );
+
+export default router;
+
