@@ -1,6 +1,6 @@
 import { Router } from "express";
 const appRouter = Router();
-import indexRouter from "./v1/index"
+import commentRouter from "./comment.route"
 
-appRouter.use("/v1", indexRouter)
+appRouter.use("/comment", commentRouter)
 export default appRouter;
