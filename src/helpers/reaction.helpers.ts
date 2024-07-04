@@ -9,10 +9,18 @@ interface Reaction {
     createdAt: Date;
     updatedAt: Date;
   }
+
+  interface createReactionInterface {
+    id: string;
+    type: 'LIKES' | 'DISLIKES';
+    userId?: string;
+    postId?: string;
+    commentId?: string;
+  }
   interface UpdateReactionData extends Omit<Reaction, 'type'> {
     type?: 'LIKES' | 'DISLIKES';
   }
-export const createReaction = async (data: Reaction) => {
+export const createReaction = async (data: createReactionInterface) => {
     return await prisma.reaction.create({
         data,
     });

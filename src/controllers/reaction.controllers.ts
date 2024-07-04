@@ -15,9 +15,9 @@ export const createReactionHandler  = async(req: Request, res: Response, next: N
         const data = req.body
         const reaction = await createReaction(data)
         res.status(httpstatus.CREATED).json({reaction})
-    }catch(error: any){
-        console.log(error)
-        next(new customError(500, error.toString()))
+    } catch (error: any) {
+                        console.log(error)
+                        next(new customError(httpstatus.INTERNAL_SERVER_ERROR, error.toString()))
     }
 };
 
@@ -26,8 +26,8 @@ export const getAllReactionsHandler  = async(req: Request, res: Response, next: 
         const reaction = await getAllReactions();
         res.status(httpstatus.OK).json({reaction});
     }catch(error: any){
-        console.error(error);
-        next(new customError(500, error.toString()));
+                    console.error(error);
+                    next(new customError(httpstatus.INTERNAL_SERVER_ERROR, error.toString()));
     }
 };
 
@@ -37,8 +37,8 @@ export const getReactionByIdHandler = async (req: Request, res: Response, next: 
         const reaction = await getReactionById( id );
         res.status(httpstatus.OK).json({reaction});
     } catch (error: any) {
-        res.status(httpstatus.INTERNAL_SERVER_ERROR);
-        next(new customError(500, error.toString()))
+                    res.status(httpstatus.INTERNAL_SERVER_ERROR);
+                    next(new customError(httpstatus.INTERNAL_SERVER_ERROR, error.toString()))
     };
 }
 
@@ -52,8 +52,8 @@ export const updateReactionHandler = async ( req: Request, res: Response, next: 
         }
         res.status(httpstatus.OK).json({updatedReaction});
     } catch (error: any) {
-        res.status(httpstatus.INTERNAL_SERVER_ERROR);
-        next(new customError(500, error.toString()))
+                    res.status(httpstatus.INTERNAL_SERVER_ERROR);
+                    next(new customError(httpstatus.INTERNAL_SERVER_ERROR, error.toString()))
     }
 };
 
@@ -66,8 +66,8 @@ export const deleteReactionHandler = async (req: Request, res: Response, next: N
       }
       res.status(httpstatus.OK).json({deletedReaction});
     } catch (error: any) {
-      res.status(httpstatus.INTERNAL_SERVER_ERROR);
-      next(new customError(500, error.toString()))
+                    res.status(httpstatus.INTERNAL_SERVER_ERROR);
+                    next(new customError(httpstatus.INTERNAL_SERVER_ERROR, error.toString()))
     }
     
   };
