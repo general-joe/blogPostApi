@@ -1,3 +1,4 @@
+import { PrismaClient, Prisma } from "@prisma/client";
 import prisma from "../utils/prisma";
 
 interface Reaction {
@@ -17,19 +18,12 @@ interface Reaction {
     postId?: string;
     commentId?: string;
   }
-  interface UpdateReactionData extends Omit<Reaction, 'type'> {
+  interface UpdateReactionInput extends Omit<Reaction, 'type'> {
     type?: 'LIKES' | 'DISLIKES';
   }
 export const createReaction = async (data: createReactionInterface) => {
     return await prisma.reaction.create({
         data,
-    });
-};
-
-export const updateReaction = async (id: string, data: UpdateReactionData) => {
-    return await prisma.reaction.update({
-        where: { id },
-        data
     });
 };
 
@@ -43,7 +37,18 @@ export const getReactionById = async (id:string) => {
     });
 };
 
+export const updateReaction = async (id: string, data: UpdateReactionInput) => {
+    const reaction = await prisma.reaction.findUnique({ where: { id } });
 
+    if (!reaction) {
+      throw new Error('Reaction not found');
+    }
+  
+    return await prisma.reaction.update({
+      where: { id },
+      data,
+    });
+};
 
 export const deleteReaction = async (id:string) => {
     return await prisma.reaction.delete({

@@ -43,17 +43,21 @@ export const getReactionByIdHandler = async (req: Request, res: Response, next: 
 }
 
 export const updateReactionHandler = async ( req: Request, res: Response, next: NextFunction ) => {
-    const { id } = req.params;
-    const data: any  = req.body;
     try {
+        const { id } = req.params;
+        const data  = req.body;
+        
         const updatedReaction = await updateReaction( id, data  );
         if (!updatedReaction) {
             return res.status(httpstatus.NOT_FOUND).send('Reaction not found');
         }
+
         res.status(httpstatus.OK).json({updatedReaction});
+        
     } catch (error: any) {
-                    res.status(httpstatus.INTERNAL_SERVER_ERROR);
-                    next(new customError(httpstatus.INTERNAL_SERVER_ERROR, error.toString()))
+        res.status(httpstatus.INTERNAL_SERVER_ERROR);
+        
+        next(new customError(httpstatus.INTERNAL_SERVER_ERROR, error.toString()))
     }
 };
 
