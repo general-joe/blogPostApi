@@ -1,13 +1,12 @@
 import { Request, Response } from "express";
 import * as categoryHelper from "../helpers/categoryHelper";
+import { HttpStatus } from "../utils/http-status";
 
 export const addCategory = async (req: Request, res: Response) => {
   try {
     const categoryData = req.body;
-    const newCategory = await categoryHelper.createCategory({
-      ...categoryData,
-    });
-    res.status(201).json(newCategory);
+    const newCategory = await categoryHelper.createCategory(categoryData);
+    res.status(HttpStatus.CREATED).json(newCategory);
   } catch (error) {
     console.error("error creating category", error);
     res.status(500).json({ message: "error creating category" });

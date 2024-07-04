@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
+import { HttpStatus } from "./http-status";
 
 interface UserPayload {
   id: string;
@@ -26,13 +27,15 @@ const authenticateJWT = (
   if (token) {
     jwt.verify(token, process.env.JWT_SECRET as string, (err, user) => {
       if (err) {
-        return res.sendStatus(403);
+        return res
+          .status(HttpStatus.FORBIDDEN)
+          .json({ message: "Invalid token" });
       }
       req.user = user as UserPayload;
       next();
     });
   } else {
-    res.sendStatus(401);
+    res.status(HttpStatus.FORBIDDEN);
   }
 };
 
