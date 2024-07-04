@@ -57,10 +57,12 @@ export const updateCategory = async (req: Request, res: Response) => {
 export const deletCat = async (req: Request, res: Response) => {
   const id = req.params.id;
   try {
-    await categoryHelper.deleteCategory(id);
-    res.send(200).json({ message: "category deleted successfully" });
+    const deletedCategory = await categoryHelper.deleteCategory(id);
+    res
+      .status(200)
+      .json({ message: "Category deleted successfully", deletedCategory });
   } catch (error) {
     console.error("Error deleting category:", error);
-    res.status(500).json({ error: "Error deleting category" });
+    res.status(500).json({ message: "Error deleting category" });
   }
 };
