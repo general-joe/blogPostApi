@@ -31,7 +31,7 @@ export const signUp = async (req: Request, res: Response) => {
     res.status(201).json(newUser);
   } catch (error) {
     console.error("Error in signUp:", error);
-    res.status(500).json({ error: "Error creating user" });
+    res.status(500).json({ error: "user already exist" });
   }
 };
 
