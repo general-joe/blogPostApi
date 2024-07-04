@@ -100,14 +100,15 @@ model reaction {
   updatedAt DateTime @updatedAt
 }
 
+enum type {
+  LIKES
+  DISLIKES
+}
+
+
 enum Status {
   ACTIVE
   BLOCKED
   INACTIVE
   REMOVED
-}
-
-enum type {
-  LIKES
-  DISLIKES
 }
