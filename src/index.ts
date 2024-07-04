@@ -10,7 +10,7 @@ const port = process.env.PORT || 3000;
 app.use(express.json());
 app.use(morgan("dev"))
 
-app.use("/api", router);
+app.use("/api/reaction", router);
 app.get("/", (req: Request, res: Response) => {
   res.send("Express + TypeScript Server");
 });
