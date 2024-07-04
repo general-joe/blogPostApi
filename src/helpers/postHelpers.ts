@@ -3,16 +3,14 @@ import { post_schema } from "../validators/postSchema";
 
 export const makePost = async (data: any) => {
   const validate = post_schema.parse(data);
+
+  //check if the user exists using the userid
+
+  //check if the category exists using the categoryid
+
+  // check if the channel exists using the channelid
   const post = await prisma.post.create({
-    data: {
-      title: validate.title,
-      description: validate.description,
-      publish: validate.publish,
-      userId: validate.userId,
-      categoryId: validate.categoryId,
-      channelId: validate.categoryId,
-      reason: validate.reason,
-    },
+    data: validate,
   });
   return post;
 };
@@ -53,7 +51,7 @@ export const updatePost = async (id: string, data: any) => {
 export const deletePost = async (id: string) => {
   const post = await prisma.post.delete({
     where: {
-      id: id,
+      id,
     },
   });
   return post;

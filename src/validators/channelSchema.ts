@@ -6,6 +6,6 @@ export const data = {
 };
 
 export const channel_schema = z.object({
-  name: z.string(),
-  description: z.string(),
+  name: z.string().min(1, "Name is required"),
+  description: z.string().optional(),
 });

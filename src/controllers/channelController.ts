@@ -14,9 +14,11 @@ export const saveChannel = async (
 ) => {
   try {
     const data = req.body;
+    //check if the channel exists using the name
     const channel = await makeChannel(data);
-    res.status(201).json(channel);
+    res.status(201).json({ channel });
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };

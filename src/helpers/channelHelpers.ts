@@ -3,6 +3,7 @@ import { channel_schema } from "../validators/channelSchema";
 
 export const makeChannel = async (data: any) => {
   const validate = channel_schema.parse(data);
+
   const channel = await prisma.channel.create({
     data: {
       name: validate.name,

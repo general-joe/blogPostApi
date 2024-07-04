@@ -6,6 +6,6 @@ channelRoute.post("/create", channel.saveChannel);
 channelRoute.put("/update", channel.updateChannelById);
 channelRoute.delete("/:id", channel.deleteChannelById);
 channelRoute.get("/:id", channel.getChannel);
-channelRoute.get("/channel", channel.getAllChannels);
+channelRoute.get("/", channel.getAllChannels);
 
 export default channelRoute;

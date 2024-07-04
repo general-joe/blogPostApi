@@ -6,6 +6,7 @@ import {
   updatePost,
   deletePost,
 } from "../helpers/postHelpers";
+import { HttpStatus } from "../utils/http-status";
 
 export const savePost = async (
   req: Request,
@@ -15,7 +16,7 @@ export const savePost = async (
   try {
     const data = req.body;
     const post = await makePost(data);
-    res.status(201).json(post);
+    res.status(HttpStatus.CREATED).json({ post });
   } catch (error) {
     next(error);
   }
@@ -27,8 +28,8 @@ export const getAllPosts = async (
   next: NextFunction
 ) => {
   try {
-    const post = await getPosts();
-    res.status(200).json(post);
+    const posts = await getPosts();
+    res.status(HttpStatus.OK).json({ posts });
   } catch (error) {
     next(error);
   }
@@ -42,7 +43,7 @@ export const getPost = async (
   try {
     const { id } = req.params;
     const post = await getPostById(id);
-    res.status(200).json(post);
+    res.status(HttpStatus.OK).json({ post });
   } catch (error) {
     next(error);
   }
@@ -57,7 +58,9 @@ export const updatePostById = async (
     const { id } = req.params;
     const data = req.body;
     const post = await updatePost(id, data);
-    res.status(200).json({ message: "Post updated successfully", post: post });
+    res
+      .status(HttpStatus.CREATED)
+      .json({ message: "Post updated successfully", post });
   } catch (error) {
     next(error);
   }
@@ -71,7 +74,9 @@ export const deletePostById = async (
   try {
     const { id } = req.params;
     const post = await deletePost(id);
-    res.status(200).json({ message: "Post deleted successfully", post: post });
+    res
+      .status(HttpStatus.CREATED)
+      .json({ message: "Post deleted successfully", post });
   } catch (error) {
     next(error);
   }
