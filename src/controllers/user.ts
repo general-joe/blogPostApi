@@ -78,6 +78,9 @@ export const patchUser = async (req: Request, res: Response) => {
   const userId = req.params.id;
   const userData = req.body;
   try {
+    if (userData.password) {
+      userData.password = await bcrypt.hash(userData.password);
+    }
     const updatedUser = await userHelper.updateUser(userId, userData);
     res.status(200).json(updatedUser);
   } catch (error) {
