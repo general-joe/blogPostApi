@@ -13,130 +13,130 @@ Endpoints
 Signup
 
 Description: Register a new user.
-Endpoint: POST /user/signup
+Endpoint: POST /users/signup
 Login
 
 Description: User login.
-Endpoint: POST /user/login
+Endpoint: POST /users/login
 Logout
 
 Description: User logout.
-Endpoint: POST /user/logout
+Endpoint: POST /users/logout
 Profile
 
 Description: Fetch user profile.
-Endpoint: GET /user/profile
+Endpoint: GET /users/profile
 Post
 Endpoints
 Create
 
 Description: Create a new post.
-Endpoint: POST /post/create
+Endpoint: POST /posts/create
 Update
 
 Description: Update an existing post.
-Endpoint: PUT /post/update
+Endpoint: PUT /posts/update
 Publish
 
 Description: Publish a post.
-Endpoint: POST /post/publish
+Endpoint: POST /posts/publish
 Unpublish
 
 Description: Unpublish a post.
-Endpoint: POST /post/unpublish
+Endpoint: POST /posts/unpublish
 Get 1 Post
 
 Description: Retrieve a single post.
 
-Endpoint: GET /post/:id
+Endpoint: GET /posts/:id
 Get All Posts
 
 Description: Retrieve all posts.
-Endpoint: GET /post
+Endpoint: GET /posts
 Delete Post
 
 Description: Delete a post.
-Endpoint: DELETE /post/:id
+Endpoint: DELETE /posts/:id
 Comment
 Endpoints
 Create
 
 Description: Create a new comment.
-Endpoint: POST /comment/create
+Endpoint: POST /comments/create
 Update
 
 Description: Update an existing comment.
-Endpoint: PUT /comment/update
+Endpoint: PUT /comments/update
 Get 1 Comment
 
 Description: Retrieve a single comment.
-Endpoint: GET /comment/:id
+Endpoint: GET /comments/:id
 Get All Comments
 
 Description: Retrieve all comments.
-Endpoint: GET /comment
+Endpoint: GET /comments
 Delete Comment
 
 Description: Delete a comment.
-Endpoint: DELETE /comment/:id
+Endpoint: DELETE /comments/:id
 Category
 Endpoints
 Create
 
 Description: Create a new category.
-Endpoint: POST /category/create
+Endpoint: POST /categories/create
 Update
 
 Description: Update an existing category.
-Endpoint: PUT /category/update
+Endpoint: PUT /categories/update
 Delete
 
 Description: Delete a category.
-Endpoint: DELETE /category/:id
+Endpoint: DELETE /categories/:id
 Get 1 Item
 
 Description: Retrieve a single category.
-Endpoint: GET /category/:id
+Endpoint: GET /categories/:id
 Get All Items
 
 Description: Retrieve all categories.
-Endpoint: GET /category
+Endpoint: GET /categories
 Channel
 Endpoints
 Create
 
 Description: Create a new channel.
-Endpoint: POST /channel/create
+Endpoint: POST /channels/create
 Update
 
 Description: Update an existing channel.
-Endpoint: PUT /channel/update
+Endpoint: PUT /channels/update
 Delete
 
 Description: Delete a channel.
-Endpoint: DELETE /channel/:id
+Endpoint: DELETE /channels/:id
 Get 1 Item
 
 Description: Retrieve a single channel.
-Endpoint: GET /channel/:id
+Endpoint: GET /channels/:id
 Get All Items
 
 Description: Retrieve all channels.
-Endpoint: GET /channel
+Endpoint: GET /channels
 Reaction
 Endpoints
 Create
 
 Description: Create a new reaction.
-Endpoint: POST /reaction/create
+Endpoint: POST /reactions/create
 Change Type
 
 Description: Change the type of an existing reaction.
-Endpoint: PUT /reaction/change-type
+Endpoint: PUT /reactions/change-type
 Delete
 
 Description: Delete a reaction.
-Endpoint: DELETE /reaction/:id
+Endpoint: DELETE /reactions/:id
 Enums
 Type
 LIKES
