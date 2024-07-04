@@ -47,6 +47,7 @@ Endpoint: POST /post/unpublish
 Get 1 Post
 
 Description: Retrieve a single post.
+
 Endpoint: GET /post/:id
 Get All Posts
 

@@ -1,20 +1,14 @@
-import express from "express";
+import { Router } from "express";
+import postRoute from "./post";
+import channelRoute from "./channel";
+import categoryRouter from "./category";
+import userRouter from "./user";
+const appRouter = Router();
+appRouter.use("/categories", categoryRouter);
+appRouter.use("/users", userRouter);
 
-import {
-        getAllReactionsHandler,
-        getReactionByIdHandler,
-        createReactionHandler,
-        updateReactionHandler,
-        deleteReactionHandler,
-} from '../controllers/reaction.controllers';
+appRouter.use("/posts", postRoute);
+appRouter.use("/channels", channelRoute);
 
-const router = express.Router();
-
-router.get( '/', getAllReactionsHandler );
-router.get( '/:id', getReactionByIdHandler );
-router.post( '/', createReactionHandler );
-router.put( '/:id', updateReactionHandler );
-router.delete( '/:id', deleteReactionHandler );
-
-export default router;
+export default appRouter;
 
