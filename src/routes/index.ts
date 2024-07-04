@@ -1,9 +1,8 @@
 import { Router } from "express";
-import user from "./user";
-import category from "./category";
-
+import categoryRouter from "./category";
+import userRouter from "./user";
 const appRouter = Router();
-appRouter.use("/categories", category);
-appRouter.use("/users", user);
+appRouter.use("/categories", categoryRouter);
+appRouter.use("/users", userRouter);
 
 export default appRouter;
