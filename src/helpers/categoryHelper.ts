@@ -41,7 +41,7 @@ export const deleteCategory = async (id: string) => {
   }
 };
 
-export const UpdateCategory = async (
+export const updateCategory = async (
   id: string,
   categorydata: Partial<CategoryData>
 ) => {
