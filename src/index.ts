@@ -1,4 +1,4 @@
-import express, { Express, Request, Response } from "express";
+import express, { Express, NextFunction, Request, Response } from "express";
 import dotenv from "dotenv";
 import appRouter from "./routes";
 
@@ -11,6 +11,13 @@ app.use(express.json());
 app.use("/api", appRouter);
 app.get("/", (req: Request, res: Response) => {
   res.send("Express + TypeScript Server");
+});
+app.use((error: any, req: Request, res: Response, next: NextFunction) => {
+  console.log("error handler: ", error.status, next);
+  res.status(error.status).json({
+    status: error.status,
+    error: error.message,
+  });
 });
 
 app.listen(port, () => {
