@@ -3,10 +3,10 @@ import { z } from "zod";
 export const data = {
   title: "",
   description: "",
-  publish: Boolean,
+  publish: false,
   userId: "",
   categoryId: "",
-  channerlId: "",
+  channelId: "",
   reason: "",
 };
 
@@ -16,6 +16,8 @@ export const post_schema = z.object({
   publish: z.boolean(),
   userId: z.string(),
   categoryId: z.string(),
-  channelid: z.string(),
+  channelId: z.string(),
   reason: z.string(),
 });
+
+
