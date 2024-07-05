@@ -1,4 +1,4 @@
-import prisma from "../utils/prismaUtils";
+import prisma from "../utils/prisma";
 import { channel_schema } from "../validators/channelSchema";
 
 export const makeChannel = async (data: any) => {

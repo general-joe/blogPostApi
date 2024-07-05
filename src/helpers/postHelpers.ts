@@ -1,4 +1,4 @@
-import prisma from "../utils/prismaUtils";
+import prisma from "../utils/prisma";
 import { post_schema } from "../validators/postSchema";
 
 export const makePost = async (data: any) => {

@@ -1,4 +1,4 @@
-import prisma from "../utils/prisma.util"
+import prisma from "../utils/prisma"
 
 export const saveComment = async(data: any)=>{
     const comment = await prisma.comment.create({
