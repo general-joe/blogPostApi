@@ -2,14 +2,19 @@ import express, { Express, NextFunction, Request, Response } from "express";
 import dotenv from "dotenv";
 import appRouter from "./routes";
 import morgan from "morgan";
-
+import cors from "cors";
 dotenv.config();
 
 const app: Express = express();
 const port = process.env.PORT || 3000;
 app.use(express.json());
 app.use(morgan("dev"));
-
+app.use(
+  cors({
+    origin: "http://localhost:3000",
+    credentials: true,
+  })
+);
 app.use("/api", appRouter);
 app.get("/", (req: Request, res: Response) => {
   res.send("Express + TypeScript Server");
