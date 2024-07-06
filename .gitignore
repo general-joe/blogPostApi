@@ -1,8 +1,6 @@
 node_modules
 # Keep environment variables out of version control
 .env
-<<<<<<< HEAD
 dist
-=======
-dist
->>>>>>> 5557f6402c50a233c6b4a88a7136575cc411b045
+allowedFields.json
+generatedSchema.json
