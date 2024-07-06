@@ -38,7 +38,7 @@ export const signUp = async (req: Request, res: Response) => {
     const newUser = await userHelper.createUser({ ...userData });
     const { password, ...user } = newUser;
     res.status(HttpStatus.CREATED).json({
-      user: userData,
+      newUser,
     });
   } catch (error) {
     throw new Error("Error creating user");
