@@ -18,28 +18,32 @@ model user {
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
   status      Status     @default(ACTIVE)
+  photoUrl    String?
+  photoKey    String?
   comments    comment[]
   posts       post[]
   reactions   reaction[]
 }
 
 model post {
-  id          String     @id @default(uuid())
-  title       String
-  description String
-  publish     Boolean    @default(false)
-  userId      String?
-  categoryId  String?
-  channelId   String?
-  del_flag    Boolean    @default(false)
-  reason      String?
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
-  comments    comment[]
-  category    category?  @relation(fields: [categoryId], references: [id])
-  channel     channel?   @relation(fields: [channelId], references: [id])
-  user        user?      @relation(fields: [userId], references: [id])
-  reactions   reaction[]
+  id            String     @id @default(uuid())
+  title         String
+  description   String
+  publish       Boolean    @default(false)
+  userId        String?
+  categoryId    String?
+  channelId     String?
+  del_flag      Boolean    @default(false)
+  reason        String?
+  attachmentUrl String?
+  attachmentKey String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  comments      comment[]
+  category      category?  @relation(fields: [categoryId], references: [id])
+  channel       channel?   @relation(fields: [channelId], references: [id])
+  user          user?      @relation(fields: [userId], references: [id])
+  reactions     reaction[]
 }
 
 model comment {

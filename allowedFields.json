@@ -24,7 +24,9 @@
       "description",
       "createdAt",
       "updatedAt",
-      "status"
+      "status",
+      "photoUrl",
+      "photoKey"
     ]
   },
   {
@@ -39,6 +41,8 @@
       "channelId",
       "del_flag",
       "reason",
+      "attachmentUrl",
+      "attachmentKey",
       "createdAt",
       "updatedAt"
     ]
