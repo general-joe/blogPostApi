@@ -20,6 +20,8 @@ export const PostSchema = z.object({
     .min(1, "Category is required"),
   channelId: z.string().optional(),
   reason: z.string().optional(),
+  attachmentUrl: z.string().optional(),
+  attachmentKey: z.string().optional(),
 });
 
 export type PostRequestDto = z.infer<typeof PostSchema>;
