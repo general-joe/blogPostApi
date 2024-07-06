@@ -4,6 +4,7 @@ import * as userHelper from "../helpers/userhelper";
 import * as bcrypt from "../utils/bcrypt";
 import jwt from "jsonwebtoken";
 import { HttpStatus } from "../utils/http-status";
+import { httpstatus } from "../utils/httpstatus";
 
 interface UserData {
   id?: string;
@@ -29,10 +30,16 @@ export const signUp = async (req: Request, res: Response) => {
   try {
     const userData: UserData = req.body;
     //make sure u check whether the user already exists, if not create
+    const findUser = await userHelper.getUserByEmail(userData.email);
+    if (findUser)
+      return res
+        .status(httpstatus.BAD_REQUEST)
+        .json({ message: "User already exists" });
+
     const newUser = await userHelper.createUser({ ...userData });
     const { password, ...user } = newUser;
     res.status(HttpStatus.CREATED).json({
-      user,
+      user:userData
     });
   } catch (error) {
     throw new Error("Error creating user");
@@ -54,19 +61,20 @@ export const logIn = async (req: Request, res: Response) => {
       return res
         .status(HttpStatus.UNAUTHORIZED)
         .json({ message: "invalid credential" });
-
-    const token = jwt.sign(
-      {
-        id: user.id,
-        email: user.email,
-        role: user.status,
-      },
-      process.env.JWT_SECRET as string,
-      {
-        expiresIn: "1h",
-      }
-    );
-    res.status(HttpStatus.OK).json({ token });
+    else {
+      const token = jwt.sign(
+        {
+          id: user.id,
+          email: user.email,
+          role: user.status,
+        },
+        process.env.JWT_SECRET as string,
+        {
+          expiresIn: "1h",
+        }
+      );
+      res.status(HttpStatus.OK).json({ token, id: user.id, email: user.email });
+    }
   } catch (error) {
     console.error("Error in signIn:", error);
     throw new Error("Error in signIn");
