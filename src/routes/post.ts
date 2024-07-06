@@ -1,7 +1,8 @@
 import { Router } from "express";
 const postRoute = Router();
 import * as post from "../controllers/postController";
-postRoute.post("/create", post.savePost);
+import { validatePayload } from "../middlewares/validate-payload";
+postRoute.post("/create", validatePayload("post"), post.savePost);
 postRoute.get("/", post.getAllPosts);
 postRoute.put("/update", post.updatePostById);
 postRoute.post("/publish");

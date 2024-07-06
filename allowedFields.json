@@ -1,0 +1,109 @@
+[
+  {
+    "modelName": "client",
+    "fields": [
+      "provider"
+    ]
+  },
+  {
+    "modelName": "db",
+    "fields": [
+      "provider",
+      "url"
+    ]
+  },
+  {
+    "modelName": "user",
+    "fields": [
+      "id",
+      "first_name",
+      "last_name",
+      "nickname",
+      "email",
+      "password",
+      "description",
+      "createdAt",
+      "updatedAt",
+      "status"
+    ]
+  },
+  {
+    "modelName": "post",
+    "fields": [
+      "id",
+      "title",
+      "description",
+      "publish",
+      "userId",
+      "categoryId",
+      "channelId",
+      "del_flag",
+      "reason",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  {
+    "modelName": "comment",
+    "fields": [
+      "id",
+      "description",
+      "postId",
+      "userId",
+      "commentId",
+      "del_flag",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  {
+    "modelName": "category",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "del_flag",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  {
+    "modelName": "channel",
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "del_flag",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  {
+    "modelName": "reaction",
+    "fields": [
+      "id",
+      "type",
+      "userId",
+      "postId",
+      "commentId",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  {
+    "modelName": "type",
+    "fields": [
+      "LIKES",
+      "DISLIKES"
+    ]
+  },
+  {
+    "modelName": "Status",
+    "fields": [
+      "ACTIVE",
+      "BLOCKED",
+      "INACTIVE",
+      "REMOVED"
+    ]
+  }
+]

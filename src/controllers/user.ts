@@ -4,7 +4,6 @@ import * as userHelper from "../helpers/userhelper";
 import * as bcrypt from "../utils/bcrypt";
 import jwt from "jsonwebtoken";
 import { HttpStatus } from "../utils/http-status";
-import { httpstatus } from "../utils/httpstatus";
 
 interface UserData {
   id?: string;
@@ -33,13 +32,13 @@ export const signUp = async (req: Request, res: Response) => {
     const findUser = await userHelper.getUserByEmail(userData.email);
     if (findUser)
       return res
-        .status(httpstatus.BAD_REQUEST)
+        .status(HttpStatus.BAD_REQUEST)
         .json({ message: "User already exists" });
 
     const newUser = await userHelper.createUser({ ...userData });
     const { password, ...user } = newUser;
     res.status(HttpStatus.CREATED).json({
-      user:userData
+      user: userData,
     });
   } catch (error) {
     throw new Error("Error creating user");
