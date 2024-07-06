@@ -54,19 +54,20 @@ export const logIn = async (req: Request, res: Response) => {
       return res
         .status(HttpStatus.UNAUTHORIZED)
         .json({ message: "invalid credential" });
-
-    const token = jwt.sign(
-      {
-        id: user.id,
-        email: user.email,
-        role: user.status,
-      },
-      process.env.JWT_SECRET as string,
-      {
-        expiresIn: "1h",
-      }
-    );
-    res.status(HttpStatus.OK).json({ token });
+    else {
+      const token = jwt.sign(
+        {
+          id: user.id,
+          email: user.email,
+          role: user.status,
+        },
+        process.env.JWT_SECRET as string,
+        {
+          expiresIn: "1h",
+        }
+      );
+      res.status(HttpStatus.OK).json({ token, id: user.id, email: user.email });
+    }
   } catch (error) {
     console.error("Error in signIn:", error);
     throw new Error("Error in signIn");
