@@ -1,16 +1,8 @@
 import prisma from "../utils/prisma";
+import { RequestDto } from "../validators/reactionSchema";
 
-export interface ReactionData {
-    id?: string;
-    type?: "LIKES" | "DISLIKES";
-    userId?: string;
-    postId?: string;
-    commentId?: string;
-    createdAt?: Date;
-    updatedAt?: Date;
-  }
-  
-export const saveReactions = async (data: ReactionData) => {
+
+export const saveReactions = async (data: RequestDto ) => {
     return await prisma.reaction.create({
         data
     });

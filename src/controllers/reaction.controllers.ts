@@ -9,7 +9,7 @@ import {
   removeReactions,
   lodReactionsByPost
 } from "../helpers/reaction.helpers";
-import { ReactionData } from "../helpers/reaction.helpers";
+import { RequestDto } from "../validators/reactionSchema";
 
 export const createReactions = async (
   req: Request,
@@ -17,7 +17,7 @@ export const createReactions = async (
   next: NextFunction
 ) => {
   try {
-    const data: ReactionData = req.body;
+    const data: RequestDto = req.body;
     const reaction = await saveReactions(data);
     res.status(HttpStatus.CREATED).json({ reaction });
   } catch (error: any) {
