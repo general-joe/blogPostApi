@@ -1,9 +1,18 @@
 import prisma from "../utils/prisma";
 
-
-export const saveReactions = async (data: any) => {
+export interface ReactionData {
+    id?: string;
+    type?: "LIKES" | "DISLIKES";
+    userId?: string;
+    postId?: string;
+    commentId?: string;
+    createdAt?: Date;
+    updatedAt?: Date;
+  }
+  
+export const saveReactions = async (data: ReactionData) => {
     return await prisma.reaction.create({
-        data,
+        data
     });
 };
 
@@ -31,3 +40,10 @@ export const removeReactions = async (id:string) => {
         where: { id, },
     });
 };
+
+export const lodReactionsByPost = async (postId: string) => {
+    return await prisma.reaction.findMany({
+      where: { postId },
+      include: { user: true, comment: true },
+    });
+  };
