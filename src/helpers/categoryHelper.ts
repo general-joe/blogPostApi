@@ -1,4 +1,3 @@
-import { error } from "console";
 import HttpException from "../utils/http-error";
 import { HttpStatus } from "../utils/http-status";
 import prisma from "../utils/prisma";
@@ -19,30 +18,24 @@ export interface CategoryData {
 
 export const createCategory = async (categorydata: CategoryRequestDto) => {
   const validateCategory = CategorySchema.safeParse(categorydata);
-  if (!validateCategory.success) {
-    throw new HttpException(HttpStatus.NOT_FOUND, "Category not Found.");
-  }
+  if (validateCategory.success) {
+    const { name } = categorydata;
 
-  const { name, description } = categorydata;
-  if (!name) {
-    throw new HttpException(
-      HttpStatus.BAD_REQUEST,
-      "Category Name must be Provided"
-    );
-  }
-  const categoryExist = await prisma.category.findFirst({
-    where: { name },
-  });
-  console.log(categoryExist);
-  if (categoryExist) {
-    throw new HttpException(HttpStatus.BAD_REQUEST, "Category Already Exist");
-  }
+    const categoryExist = await prisma.category.findFirst({
+      where: { name },
+    });
 
-  try {
+    if (categoryExist) {
+      throw new HttpException(HttpStatus.BAD_REQUEST, "Category Already Exist");
+    }
+
     return await prisma.category.create({ data: { ...categorydata } });
-  } catch (error) {
-    const err = error as ErrorResponse;
-    throw new HttpException(err.status || HttpStatus.BAD_REQUEST, err.message);
+  } else if ("error" in validateCategory) {
+    const errors = validateCategory.error.issues.map(
+      ({ message, path }) => `${path}: ${message}`
+    );
+
+    throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
   }
 };
 
