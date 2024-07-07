@@ -11,8 +11,8 @@ categoryRouter.post(
   validatePayload("category"),
   category.addCategory
 );
-categoryRouter.get("/", authenticateJWT, category.fetchAllCategories);
-categoryRouter.get("/:id", authenticateJWT, category.fetchCategoryById);
+categoryRouter.get("/", category.fetchAllCategories);
+categoryRouter.get("/:id", category.fetchCategoryById);
 categoryRouter.put(
   "/update/:id",
   validatePayload("category"),
