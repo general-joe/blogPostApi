@@ -1,18 +1,21 @@
-import {Router} from "express";
+import { Router } from "express";
+const reactionRoute = Router();
 
+// import controllers...
 import {
-        getAllReactionsHandler,
-        getReactionByIdHandler,
-        createReactionHandler,
-        updateReactionHandler,
-        deleteReactionHandler,
+        getAllReactions,
+        getSingleReactions,
+        createReactions,
+        updateReactions,
+        deleteReaction,
 } from '../controllers/reaction.controllers';
 
-const reactionRoute = Router();
-reactionRoute.get( '/', getAllReactionsHandler );
-reactionRoute.get( '/:id', getReactionByIdHandler );
-reactionRoute.post( '/', createReactionHandler );
-reactionRoute.put( '/:id', updateReactionHandler );
-reactionRoute.delete( '/:id', deleteReactionHandler );
+
+// Routing CRUD for reaction.controllers...
+reactionRoute.get( '/', getAllReactions );
+reactionRoute.get( '/:id', getSingleReactions );
+reactionRoute.post( '/', createReactions );
+reactionRoute.put( '/:id', updateReactions );
+reactionRoute.delete( '/:id', deleteReaction );
 
 export default reactionRoute;

@@ -2,34 +2,34 @@ import { Request, Response, NextFunction } from "express";
 import { HttpStatus } from "../utils/http-status";
 import customError from "../utils/http-error";
 import {
-  createReaction,
-  deleteReaction,
-  getAllReactions,
-  getReactionById,
-  updateReaction,
+  saveReactions,
+  loadAllReactions,
+  loadSingleReactions,
+  editReactions,
+  removeReactions,
 } from "../helpers/reaction.helpers";
 
-export const createReactionHandler = async (
+export const createReactions = async (
   req: Request,
   res: Response,
   next: NextFunction
 ) => {
   try {
     const data = req.body;
-    const reaction = await createReaction(data);
+    const reaction = await saveReactions(data);
     res.status(HttpStatus.CREATED).json({ reaction });
   } catch (error: any) {
     next(new customError(HttpStatus.INTERNAL_SERVER_ERROR, error.toString()));
   }
 };
 
-export const getAllReactionsHandler = async (
+export const getAllReactions = async (
   req: Request,
   res: Response,
   next: NextFunction
 ) => {
   try {
-    const reaction = await getAllReactions();
+    const reaction = await loadAllReactions();
     res.status(HttpStatus.OK).json({ reaction });
   } catch (error: any) {
     console.error(error);
@@ -37,22 +37,21 @@ export const getAllReactionsHandler = async (
   }
 };
 
-export const getReactionByIdHandler = async (
+export const getSingleReactions = async (
   req: Request,
   res: Response,
   next: NextFunction
 ) => {
   const { id } = req.params;
   try {
-    const reaction = await getReactionById(id);
+    const reaction = await loadSingleReactions(id);
     res.status(HttpStatus.OK).json({ reaction });
   } catch (error: any) {
-    res.status(HttpStatus.INTERNAL_SERVER_ERROR);
     next(new customError(HttpStatus.INTERNAL_SERVER_ERROR, error.toString()));
   }
 };
 
-export const updateReactionHandler = async (
+export const updateReactions = async (
   req: Request,
   res: Response,
   next: NextFunction
@@ -60,34 +59,25 @@ export const updateReactionHandler = async (
   try {
     const { id } = req.params;
     const data = req.body;
+    const Reactions = await editReactions(id, data);
+    res.status(HttpStatus.OK).json({ message: "reaction Updated...", Reactions});
 
-    const updatedReaction = await updateReaction(id, data);
-    if (!updatedReaction) {
-      return res.status(HttpStatus.NOT_FOUND).send("Reaction not found");
-    }
-
-    res.status(HttpStatus.OK).json({ updatedReaction });
   } catch (error: any) {
-    res.status(HttpStatus.INTERNAL_SERVER_ERROR);
-
     next(new customError(HttpStatus.INTERNAL_SERVER_ERROR, error.toString()));
   }
 };
 
-export const deleteReactionHandler = async (
+export const deleteReaction = async (
   req: Request,
   res: Response,
   next: NextFunction
 ) => {
-  const { id } = req.params;
   try {
-    const deletedReaction = await deleteReaction(id);
-    if (!deletedReaction) {
-      return res.status(HttpStatus.NOT_FOUND).send("Reaction not found");
-    }
-    res.status(HttpStatus.OK).json({ deletedReaction });
+    const { id } = req.params;
+    const Reaction = await removeReactions(id);
+    res.status(HttpStatus.OK).json({ message: "reaction deleted",Reaction });
+
   } catch (error: any) {
-    res.status(HttpStatus.INTERNAL_SERVER_ERROR);
     next(new customError(HttpStatus.INTERNAL_SERVER_ERROR, error.toString()));
   }
 };
