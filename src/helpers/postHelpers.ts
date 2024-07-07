@@ -54,16 +54,23 @@ export const makePost = async (data: PostRequestDto) => {
     throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
   }
 };
-
+//This to include comments in the post
 export const getPosts = async () => {
-  const posts = await prisma.post.findMany();
+  const posts = await prisma.post.findMany({
+    include: {
+      comments: true,
+    },
+  });
   return posts;
 };
 
 export const getPostById = async (id: string) => {
   const post = await prisma.post.findUnique({
     where: {
-      id: id,
+      id,
+    },
+    include: {
+      comments: true,
     },
   });
   return post;
