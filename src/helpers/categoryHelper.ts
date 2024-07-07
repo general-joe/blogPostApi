@@ -1,4 +1,8 @@
+import { error } from "console";
+import HttpException from "../utils/http-error";
+import { HttpStatus } from "../utils/http-status";
 import prisma from "../utils/prisma";
+import { ErrorResponse } from "../utils/types";
 
 export interface CategoryData {
   id?: string;
@@ -10,10 +14,26 @@ export interface CategoryData {
 }
 
 export const createCategory = async (categorydata: CategoryData) => {
+  const { name, description } = categorydata;
+  if (!name) {
+    throw new HttpException(
+      HttpStatus.BAD_REQUEST,
+      "Category Name must be Provided"
+    );
+  }
+  const categoryExist = await prisma.category.findFirst({
+    where: { name: name.toLowerCase() },
+  });
+
+  if (categoryExist) {
+    throw new HttpException(HttpStatus.BAD_REQUEST, "Category Already Exist");
+  }
+
   try {
-    return await prisma.category.create({ data: categorydata });
+    return await prisma.category.create({ data: { ...categorydata } });
   } catch (error) {
-    console.error("error creating category");
+    const err = error as ErrorResponse;
+    throw new HttpException(err.status || HttpStatus.BAD_REQUEST, err.message);
   }
 };
 
@@ -21,7 +41,8 @@ export const getAllCategories = async () => {
   try {
     return await prisma.category.findMany();
   } catch (error) {
-    console.error("error fetching users");
+    const err = error as ErrorResponse;
+    throw new HttpException(err.status || HttpStatus.BAD_REQUEST, err.message);
   }
 };
 
@@ -29,7 +50,8 @@ export const getCategoryById = async (id: string) => {
   try {
     return await prisma.category.findUnique({ where: { id } });
   } catch (error) {
-    console.error("error fetching category");
+    const err = error as ErrorResponse;
+    throw new HttpException(err.status || HttpStatus.BAD_REQUEST, err.message);
   }
 };
 
@@ -37,7 +59,8 @@ export const deleteCategory = async (id: string) => {
   try {
     return await prisma.category.delete({ where: { id } });
   } catch (error) {
-    console.error("error deleting category");
+    const err = error as ErrorResponse;
+    throw new HttpException(err.status || HttpStatus.BAD_REQUEST, err.message);
   }
 };
 
@@ -50,5 +73,8 @@ export const updateCategory = async (
       where: { id: id },
       data: categorydata,
     });
-  } catch (error) {}
+  } catch (error) {
+    const err = error as ErrorResponse;
+    throw new HttpException(err.status || HttpStatus.BAD_REQUEST, err.message);
+  }
 };
