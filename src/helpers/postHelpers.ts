@@ -1,18 +1,58 @@
+import HttpException from "../utils/http-error";
+import { HttpStatus } from "../utils/http-status";
 import prisma from "../utils/prisma";
-import { post_schema } from "../validators/postSchema";
+import { PostRequestDto, PostSchema } from "../validators/postSchema";
 
-export const makePost = async (data: any) => {
-  const validate = post_schema.parse(data);
+export const makePost = async (data: PostRequestDto) => {
+  const validate = PostSchema.safeParse(data);
+  if (validate.success) {
+    // The data contains userId, categoryId, and channelId
+    const { userId, categoryId, channelId } = data;
+    // Check if the user exists
+    const userExists = await prisma.user.findUnique({ where: { id: userId } });
+    if (!userExists) {
+      throw new HttpException(
+        HttpStatus.NOT_FOUND,
+        "User for this Post not found. "
+      );
+    }
 
-  //check if the user exists using the userid
+    // Check if the category exists
+    const categoryExists = await prisma.category.findUnique({
+      where: { id: categoryId },
+    });
+    if (!categoryExists) {
+      throw new HttpException(
+        HttpStatus.NOT_FOUND,
+        "Category for this Post not found. "
+      );
+    }
 
-  //check if the category exists using the categoryid
+    // Check if the channel exists
+    if (channelId) {
+      const channelExists = await prisma.channel.findUnique({
+        where: { id: channelId },
+      });
+      if (!channelExists) {
+        throw new HttpException(
+          HttpStatus.NOT_FOUND,
+          "Channel for this Post not found. "
+        );
+      }
+    }
+    // All checks passed, proceed to create the post
+    const post = await prisma.post.create({
+      data,
+    });
 
-  // check if the channel exists using the channelid
-  const post = await prisma.post.create({
-    data: validate,
-  });
-  return post;
+    return post;
+  } else if ("error" in validate) {
+    const errors = validate.error.issues.map(
+      ({ message, path }) => `${path}: ${message}`
+    );
+
+    throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
+  }
 };
 
 export const getPosts = async () => {
@@ -30,7 +70,7 @@ export const getPostById = async (id: string) => {
 };
 
 export const updatePost = async (id: string, data: any) => {
-  const validate = post_schema.parse(data);
+  const validate = PostSchema.parse(data);
   const post = await prisma.post.update({
     where: {
       id: id,

@@ -1,45 +1,43 @@
-import prisma from "../utils/prisma"
+import prisma from "../utils/prisma";
 
-export const saveComment = async(data: any)=>{
-    const comment = await prisma.comment.create({
-        data
-    })
-    return comment
-}
+export const saveComment = async (data: any) => {
+  const comment = await prisma.comment.create({
+    data,
+  });
+  return comment;
+};
 
-export const loadAllComment = async()=>{
-    const comment = await prisma.comment.findMany({
-        orderBy: [
-            { createdAt: 'desc' }
-        ]
-    })
-    return comment
-}
+export const loadAllComment = async () => {
+  const comment = await prisma.comment.findMany({
+    orderBy: [{ createdAt: "desc" }],
+  });
+  return comment;
+};
 
-export const loadSingleComment = async(id: string)=>{
-    const comment = await prisma.comment.findUnique({
-        where:{
-            id
-        }
-    })
-    return comment
-}
+export const loadSingleComment = async (id: string) => {
+  const comment = await prisma.comment.findUnique({
+    where: {
+      id,
+    },
+  });
+  return comment;
+};
 
-export const editComment = async(id: string,  data: any)=>{
-    const comment = await prisma.comment.update({
-        where:{
-            id,
-        },
-        data
-    })
-    return comment
-}
+export const editComment = async (id: string, data: any) => {
+  const comment = await prisma.comment.update({
+    where: {
+      id,
+    },
+    data,
+  });
+  return comment;
+};
 
-export const removeComment = async(id: string)=>{
-    const comment = await prisma.comment.delete({
-        where:{
-            id
-        }
-    })
-    return comment
+export const removeComment = async (id: string) => {
+  const comment = await prisma.comment.delete({
+    where: {
+      id,
+    },
+  });
+  return comment;
 };
