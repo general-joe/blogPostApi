@@ -1,9 +1,12 @@
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 
 import * as userHelper from "../helpers/userhelper";
 import * as bcrypt from "../utils/bcrypt";
 import jwt from "jsonwebtoken";
 import { HttpStatus } from "../utils/http-status";
+import { UserRequestDto } from "../validators/userSchema";
+import HttpException from "../utils/http-error";
+import { ErrorResponse } from "../utils/types";
 
 interface UserData {
   id?: string;
@@ -25,44 +28,51 @@ enum Status {
   REMOVED = "REMOVED",
 }
 
-export const signUp = async (req: Request, res: Response) => {
+export const signUp = async (req: Request, res: Response ,next:NextFunction) => {
   try {
-    const userData: UserData = req.body;
+    
+    const userData: UserData = req.body satisfies UserRequestDto
     //make sure u check whether the user already exists, if not create
-    const findUser = await userHelper.getUserByEmail(userData.email);
-    if (findUser)
-      return res
-        .status(HttpStatus.BAD_REQUEST)
-        .json({ message: "User already exists" });
+   
 
     const newUser = await userHelper.createUser({ ...userData });
     const { password, ...user } = newUser;
     res.status(HttpStatus.CREATED).json({
-      user: userData,
+      newUser,
     });
   } catch (error) {
-    throw new Error("Error creating user");
+    const err= error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status|| HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    )
   }
 };
 
-export const logIn = async (req: Request, res: Response) => {
+export const logIn = async (req: Request, res: Response,next:NextFunction) => {
   const userData: { email: string; password: string } = req.body;
+  if (!userData.email || !userData.password){
+    throw new HttpException(
+      HttpStatus.BAD_REQUEST,"Please provide all fields"
+    )
+  }
   try {
     const user = await userHelper.getUserByEmail(userData.email);
 
     if (!user)
-      return res
-        .status(HttpStatus.NOT_FOUND)
-        .json({ message: "user not found" });
+       throw new HttpException(
+        HttpStatus.NOT_FOUND,"User Does not Exist"
+      )
 
     const isMatch = await bcrypt.compare(userData.password, user.password);
     if (!isMatch)
-      return res
-        .status(HttpStatus.UNAUTHORIZED)
-        .json({ message: "invalid credential" });
-    else {
-      const token = jwt.sign(
-        {
+      throw new HttpException(
+        HttpStatus.UNAUTHORIZED,"Invalid User Credentials"
+      )
+   
+      const token = jwt.sign({
           id: user.id,
           email: user.email,
           role: user.status,
@@ -72,25 +82,35 @@ export const logIn = async (req: Request, res: Response) => {
           expiresIn: "1h",
         }
       );
-      res.status(HttpStatus.OK).json({ token, id: user.id, email: user.email });
-    }
+      res.status(HttpStatus.OK).json({ token});
+   
   } catch (error) {
-    console.error("Error in signIn:", error);
-    throw new Error("Error in signIn");
+    const err= error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    )
   }
 };
 
-export const getUsers = async (req: Request, res: Response) => {
+export const getUsers = async (req: Request, res: Response, next:NextFunction) => {
   try {
     const users = await userHelper.getAllUsers();
     res.status(HttpStatus.OK).json({ users });
   } catch (error) {
-    console.error("Error fetching users:", error);
-    throw new Error("Error fetching user");
+   const err=error as ErrorResponse;
+   next(
+    new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message 
+    )
+   )
   }
 };
 
-export const updateUser = async (req: Request, res: Response) => {
+export const updateUser = async (req: Request, res: Response, next:NextFunction) => {
   const userId = req.params.id;
   const userData = req.body;
   try {
@@ -100,8 +120,13 @@ export const updateUser = async (req: Request, res: Response) => {
     const updatedUser = await userHelper.updateUser(userId, userData);
     res.status(HttpStatus.CREATED).json(updatedUser);
   } catch (error) {
-    console.error("Error updating user:", error);
-    throw new Error("Error updating user");
+    const err=error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    )
   }
 };
 
@@ -118,7 +143,7 @@ export const deleteUser = async (req: Request, res: Response) => {
   }
 };
 
-export const getUserById = async (req: Request, res: Response) => {
+export const getUserById = async (req: Request, res: Response,next:NextFunction) => {
   const userId = req.params.id;
   try {
     const user = await userHelper.getUserById(userId);
@@ -128,7 +153,12 @@ export const getUserById = async (req: Request, res: Response) => {
       res.status(HttpStatus.NOT_FOUND).json({ message: "User not found" });
     }
   } catch (error) {
-    console.error("Error fetching user:", error);
-    throw new Error("Error fetching user");
+    const err=error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    )
   }
 };
