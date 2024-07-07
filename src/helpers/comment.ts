@@ -7,17 +7,27 @@ export const saveComment = async (data: any) => {
   return comment;
 };
 
-export const loadAllComment = async () => {
+export const loadAllComment = async (id: string) => {
+  //find all comment related to a post using the post id
   const comment = await prisma.comment.findMany({
-    orderBy: [{ createdAt: "desc" }],
+    where: {
+      postId: id,
+    },
+    include: {
+      user: true,
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
   });
   return comment;
 };
 
 export const loadSingleComment = async (id: string) => {
-  const comment = await prisma.comment.findUnique({
+  //find all comment related to a post using the post id
+  const comment = await prisma.comment.findMany({
     where: {
-      id,
+      postId: id,
     },
   });
   return comment;

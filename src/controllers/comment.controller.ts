@@ -29,8 +29,9 @@ export const getComment = async (
   res: Response,
   next: NextFunction
 ) => {
+  const id = req.body;
   try {
-    const comment = await loadAllComment();
+    const comment = await loadAllComment(id);
     res.status(HttpStatus.OK).json({ comment });
   } catch (error: any) {
     console.log(error);
