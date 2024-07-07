@@ -79,10 +79,11 @@ export const createUser = async (
 
     return newUser as UserData;
   } catch (error) {
-   const err =error as ErrorResponse
+    const err = error as ErrorResponse;
     throw new HttpException(
       err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-      err.message)
+      err.message
+    );
   }
 };
 
@@ -101,7 +102,6 @@ export const getUserByEmail = async (
 export const getAllUsers = async (): Promise<UserData[]> => {
   try {
     const users = await prisma.user.findMany();
-    console.log("Fetched Users:", users);
     return users as UserData[];
   } catch (error) {
     console.error("error fetching users");
