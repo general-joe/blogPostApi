@@ -19,7 +19,6 @@ export const createReactionHandler = async (
     const reaction = await createReaction(data);
     res.status(HttpStatus.CREATED).json({ reaction });
   } catch (error: any) {
-    console.log(error);
     next(new customError(HttpStatus.INTERNAL_SERVER_ERROR, error.toString()));
   }
 };

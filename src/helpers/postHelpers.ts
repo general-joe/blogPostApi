@@ -41,11 +41,9 @@ export const makePost = async (data: PostRequestDto) => {
       }
     }
     // All checks passed, proceed to create the post
-    const post = await prisma.post.create({
+    return await prisma.post.create({
       data,
     });
-
-    return post;
   } else if ("error" in validate) {
     const errors = validate.error.issues.map(
       ({ message, path }) => `${path}: ${message}`
@@ -54,7 +52,7 @@ export const makePost = async (data: PostRequestDto) => {
     throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
   }
 };
-
+//This to include comments in the post
 export const getPosts = async () => {
   //get all posts and pupute the comments, reactions and channel
   const posts = await prisma.post.findMany({
