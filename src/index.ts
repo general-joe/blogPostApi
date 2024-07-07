@@ -20,7 +20,6 @@ app.get("/", (req: Request, res: Response) => {
   res.send("Express + TypeScript Server");
 });
 app.use((error: any, req: Request, res: Response, next: NextFunction) => {
-  
   console.log("error handler: ", error.status, next);
   res.status(error.status).json({
     status: error.status,

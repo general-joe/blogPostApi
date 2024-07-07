@@ -6,12 +6,16 @@ import {
   getUserById,
   updateUser,
   deleteUser,
+  logout,getUserProfile
 } from "../controllers/user";
+import { validatePayload } from "../middlewares/validate-payload";
 const userRouter = Router();
 
-userRouter.post("/signup", signUp);
-userRouter.post("/login", logIn);
+userRouter.post("/signup", validatePayload("user"), signUp);
+userRouter.post("/login", validatePayload("user"), logIn);
+userRouter.post("/logout", logout);
 userRouter.get("/", getUsers);
+userRouter.get("/profile", getUserProfile);
 userRouter.get("/:id", getUserById);
 userRouter.patch("/:id", updateUser);
 userRouter.delete("/:id", deleteUser);

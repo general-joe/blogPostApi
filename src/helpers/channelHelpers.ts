@@ -1,21 +1,40 @@
-import prisma from "../utils/prisma";
-import { channel_schema } from "../validators/channelSchema";
+import HttpException from "../utils/http-error";
+import { HttpStatus } from "../utils/http-status";
 
-export const makeChannel = async (data: any) => {
-  const validate = channel_schema.parse(data);
+import prisma from "../utils/prisma";
+import { channelRequestDto, channel_schema } from "../validators/channelSchema";
+
+export const makeChannel = async (data: channelRequestDto) => {
+  const validate = channel_schema.safeParse(data);
+  if (validate.success) {
+    //The data contains name
+    const { name } = data;
+    // Check if the channel already exists
+     const channelExists = await prisma.channel.findFirst({
+    where: { name: name },
+    });
+    if (channelExists) {
+      throw new HttpException(HttpStatus.FOUND, "This channel already exist");
+    }
+  
+  //if the channel doesn't exist, then proceed to create the channel
 
   const channel = await prisma.channel.create({
-    data: {
-      name: validate.name,
-      description: validate.description,
-    },
+    data,
   });
   return channel;
+}else if("error" in validate){
+  const errors = validate.error.issues.map(
+    ({message, path})=>`${path}: ${message}`
+  );
+  throw new HttpException(HttpStatus.BAD_REQUEST, errors.join("."));
+}
 };
 
 export const getChannels = async () => {
   const channels = await prisma.channel.findMany();
   return channels;
+
 };
 
 export const getChannelById = async (id: string) => {
