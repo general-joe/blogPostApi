@@ -6,6 +6,10 @@ import {
   updateChannel,
   deleteChannel,
 } from "../helpers/channelHelpers";
+import { HttpStatus } from "../utils/http-status";
+import HttpException from "../utils/http-error";
+import { ErrorResponse } from "../utils/types";
+import { channelRequestDto } from "../validators/channelSchema";
 
 export const saveChannel = async (
   req: Request,
@@ -13,13 +17,18 @@ export const saveChannel = async (
   next: NextFunction
 ) => {
   try {
-    const data = req.body;
+    const data = req.body satisfies channelRequestDto;
     //check if the channel exists using the name
     const channel = await makeChannel(data);
-    res.status(201).json({ channel });
+    res.status(HttpStatus.CREATED).json({ channel });
   } catch (error) {
-    console.log(error);
-    next(error);
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
   }
 };
 
