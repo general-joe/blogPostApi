@@ -7,7 +7,7 @@ import authenticateJWT from "../utils/jsonwebtoken";
 
 categoryRouter.post(
   "/create",
-  authenticateJWT,
+
   validatePayload("category"),
   category.addCategory
 );
