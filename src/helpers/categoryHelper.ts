@@ -3,7 +3,10 @@ import HttpException from "../utils/http-error";
 import { HttpStatus } from "../utils/http-status";
 import prisma from "../utils/prisma";
 import { ErrorResponse } from "../utils/types";
-import { CategoryRequestDto, CategorySchema } from "../validators/categorySchema";
+import {
+  CategoryRequestDto,
+  CategorySchema,
+} from "../validators/categorySchema";
 
 export interface CategoryData {
   id?: string;
@@ -15,14 +18,10 @@ export interface CategoryData {
 }
 
 export const createCategory = async (categorydata: CategoryRequestDto) => {
-
-const validateCategory=CategorySchema.safeParse(categorydata)
-if (!validateCategory.success) {
-  throw new HttpException(
-    HttpStatus.NOT_FOUND,
-    "Category not Found."
-  );
-}
+  const validateCategory = CategorySchema.safeParse(categorydata);
+  if (!validateCategory.success) {
+    throw new HttpException(HttpStatus.NOT_FOUND, "Category not Found.");
+  }
 
   const { name, description } = categorydata;
   if (!name) {
