@@ -1,58 +1,40 @@
-import { PrismaClient, Prisma } from "@prisma/client";
 import prisma from "../utils/prisma";
+import { RequestDto } from "../validators/reactionSchema";
 
-interface Reaction {
-  id: string;
-  type: "LIKES" | "DISLIKES";
-  userId?: string;
-  postId?: string;
-  commentId?: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-interface createReactionInterface {
-  id: string;
-  type: "LIKES" | "DISLIKES";
-  userId?: string;
-  postId?: string;
-  commentId?: string;
-}
-interface UpdateReactionInput extends Omit<Reaction, "type"> {
-  type?: "LIKES" | "DISLIKES";
-}
-export const createReaction = async (data: createReactionInterface) => {
-  const react = await prisma.reaction.create({
+export const saveReactions = async (data: RequestDto) => {
+  return await prisma.reaction.create({
     data,
   });
-  return react;
 };
 
-export const getAllReactions = async () => {
-  return await prisma.reaction.findMany();
+export const loadAllReactions = async () => {
+  return await prisma.reaction.findMany({
+    orderBy: [{ createdAt: "desc" }],
+  });
 };
 
-export const getReactionById = async (id: string) => {
+export const loadSingleReactions = async (id: string) => {
   return await prisma.reaction.findUnique({
     where: { id },
   });
 };
 
-export const updateReaction = async (id: string, data: UpdateReactionInput) => {
-  const reaction = await prisma.reaction.findUnique({ where: { id } });
-
-  if (!reaction) {
-    throw new Error("Reaction not found");
-  }
-
+export const editReactions = async (id: string, data: any) => {
   return await prisma.reaction.update({
     where: { id },
     data,
   });
 };
 
-export const deleteReaction = async (id: string) => {
+export const removeReactions = async (id: string) => {
   return await prisma.reaction.delete({
     where: { id },
+  });
+};
+
+export const lodReactionsByPost = async (postId: string) => {
+  return await prisma.reaction.findMany({
+    where: { postId },
+    include: { user: true, comment: true },
   });
 };
