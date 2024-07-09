@@ -41,11 +41,9 @@ export const makePost = async (data: PostRequestDto) => {
       }
     }
     // All checks passed, proceed to create the post
-    const post = await prisma.post.create({
+    return await prisma.post.create({
       data,
     });
-
-    return post;
   } else if ("error" in validate) {
     const errors = validate.error.issues.map(
       ({ message, path }) => `${path}: ${message}`
@@ -59,6 +57,7 @@ export const getPosts = async () => {
   const posts = await prisma.post.findMany({
     include: {
       comments: true,
+      reactions: true,
     },
   });
 
@@ -72,6 +71,7 @@ export const getPostById = async (id: string) => {
     },
     include: {
       comments: true,
+      reactions: true,
     },
   });
   return post;

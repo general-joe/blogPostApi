@@ -25,65 +25,60 @@ enum Status {
   REMOVED = "REMOVED",
 }
 
-export const createUser = async (
-  userData: UserRequestDto
-): Promise<UserData> => {
+export const createUser = async (userData: UserRequestDto) => {
   const validateUser = UserSchema.safeParse(userData);
-  if (!validateUser.success) {
-    throw new HttpException(
-      HttpStatus.NOT_FOUND,
-      "User for this Post not found. "
-    );
-  }
-
-  const {
-    first_name,
-    last_name,
-    email,
-    password,
-    description,
-    nickname,
-    photoKey,
-    photoUrl,
-    status,
-  } = userData;
-
-  if (!first_name || !last_name || !email || !password || !description) {
-    throw new HttpException(
-      HttpStatus.BAD_REQUEST,
-      "Provide all required fields"
-    );
-  }
-  // checking if user exists
-  const findUser = await prisma.user.findUnique({ where: { email } });
-  if (findUser) {
-    throw new HttpException(HttpStatus.BAD_REQUEST, "User Already exist");
-  }
-
-  try {
-    const hashedpsswd = await bcrypt.hash(userData.password);
-    if (!hashedpsswd) {
+  if (validateUser.success) {
+    const {
+      first_name,
+      last_name,
+      email,
+      password,
+      description,
+      nickname,
+      photoKey,
+      photoUrl,
+      status,
+    } = userData;
+  
+    // checking if user exists
+    const findUser = await prisma.user.findUnique({ where: { email } });
+    if (findUser) {
+      throw new HttpException(HttpStatus.BAD_REQUEST, "User Already exist");
+    }
+  
+    try {
+      const hashedpsswd = await bcrypt.hash(userData.password);
+      if (!hashedpsswd) {
+        throw new HttpException(
+          HttpStatus.INTERNAL_SERVER_ERROR,
+          "Password hashing failed"
+        );
+      }
+  
+      const newUser = await prisma.user.create({
+        data: {
+          ...userData,
+          password: hashedpsswd,
+          status: userData.status,
+        },
+      });
+  
+      return newUser as UserData;
+    } catch (error) {
+      const err = error as ErrorResponse;
       throw new HttpException(
-        HttpStatus.INTERNAL_SERVER_ERROR,
-        "Password hashing failed"
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
       );
     }
 
-    const newUser = await prisma.user.create({
-      data: {
-        ...userData,
-        password: hashedpsswd,
-        status: userData.status,
-      },
-    });
+  } else {
+  const errors = validateUser.error.issues.map(
+    ({ message, path }) => `${path}: ${message}`
+  );
+  throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
 
-    return newUser as UserData;
-  } catch (error) {
-   const err =error as ErrorResponse
-    throw new HttpException(
-      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-      err.message)
-  }
+}
 };
 
 export const getUserByEmail = async (
@@ -101,7 +96,6 @@ export const getUserByEmail = async (
 export const getAllUsers = async (): Promise<UserData[]> => {
   try {
     const users = await prisma.user.findMany();
-    console.log("Fetched Users:", users);
     return users as UserData[];
   } catch (error) {
     console.error("error fetching users");

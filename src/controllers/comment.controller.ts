@@ -19,7 +19,6 @@ export const createComment = async (
     const comment = await saveComment(data);
     res.status(HttpStatus.OK).json({ comment });
   } catch (error: any) {
-    console.log(error);
     next(new customError(500, error.toString()));
   }
 };
@@ -33,7 +32,6 @@ export const getComment = async (
     const comment = await loadAllComment();
     res.status(HttpStatus.OK).json({ comment });
   } catch (error: any) {
-    console.log(error);
     next(new customError(500, error.toString()));
   }
 };
@@ -48,7 +46,6 @@ export const getSingleComment = async (
     const comment = await loadSingleComment(id);
     res.status(HttpStatus.OK).json({ comment });
   } catch (error: any) {
-    console.log(error);
     next(new customError(500, error.toString()));
   }
 };
@@ -60,12 +57,10 @@ export const updateComment = async (
 ) => {
   try {
     const { id } = req.params;
-    console.log(id);
     const data = req.body;
     const comment = await editComment(id, data);
     res.status(HttpStatus.OK).json({ message: "comment Updated", comment });
   } catch (error: any) {
-    console.log(error);
     next(new customError(500, error.toString()));
   }
 };
@@ -80,7 +75,6 @@ export const deleteComment = async (
     const comment = await removeComment(id);
     res.status(HttpStatus.OK).json({ message: "comment deleted", comment });
   } catch (error: any) {
-    console.log(error);
     next(new customError(500, error.toString()));
   }
 };
