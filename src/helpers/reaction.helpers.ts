@@ -48,10 +48,3 @@ export const removeReactions = async (id: string) => {
     where: { id },
   });
 };
-
-export const lodReactionsByPost = async (postId: string) => {
-  return await prisma.reaction.findMany({
-    where: { postId },
-    include: { user: true, comment: true },
-  });
-};
