@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import { nullable, z } from "zod";
-=======
-import { z } from 'zod';
->>>>>>> fedb45e4525fb1080d035dc935f4dc48faca7201
+import { z } from "zod";
 
 // Define the enum for type
 const ReactionType = z.enum(["LIKES", "DISLIKES"]);
@@ -11,7 +7,7 @@ const ReactionType = z.enum(["LIKES", "DISLIKES"]);
 export const ReactionSchema = z.object({
   type: ReactionType, // Allow null because it's optional in the Prisma model
   userId: z.string().trim().nullable(),
-  postId: z.string().trim().nullable(),
+  postId: z.string().trim(),
   commentId: z.string().trim().nullable(),
 });
 
