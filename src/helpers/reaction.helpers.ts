@@ -1,11 +1,30 @@
+import HttpException from "../utils/http-error";
+import { HttpStatus } from "../utils/http-status";
 import prisma from "../utils/prisma";
-import { RequestDto } from "../validators/reactionSchema";
+import { RequestDto, ReactionSchema } from "../validators/reactionSchema";
 
 
 export const saveReactions = async (data: RequestDto ) => {
-    return await prisma.reaction.create({
-        data
+    const validate = ReactionSchema.safeParse(data);
+    if (validate.success) {
+        const postId = data.postId;
+        // Check if post exist...
+        const postExist = await prisma.post.findUnique({ where: { id: postId}});
+        if (!postExist) {
+            throw new HttpException(
+                HttpStatus.NOT_FOUND, "Post cannot be found."
+            );
+        }
+
+        return await prisma.reaction.create({
+            data
     });
+    } else if ("error" in validate) {
+        const errors = validate.error.issues.map(
+            ({ message, path}) => `${path}: ${message}`
+        );
+        throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "))
+    }
 };
 
 export const loadAllReactions = async () => {
