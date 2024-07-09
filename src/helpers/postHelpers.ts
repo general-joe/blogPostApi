@@ -61,6 +61,7 @@ export const getPosts = async () => {
       comments: true,
     },
   });
+
   return posts;
 };
 
