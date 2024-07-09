@@ -60,6 +60,7 @@ export const getPosts = async () => {
       comments: true,
       reactions: true,
       channel: true,
+      category: true,
     },
   });
   return posts;
@@ -76,6 +77,7 @@ export const getPostById = async (id: string) => {
       comments: true,
       reactions: true,
       channel: true,
+      category: true,
     },
   });
   return post;
