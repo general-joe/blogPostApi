@@ -10,6 +10,9 @@ export const saveComment = async (data: any) => {
 export const loadAllComment = async () => {
   const comment = await prisma.comment.findMany({
     orderBy: [{ createdAt: "desc" }],
+    include: {
+      reactions: true,
+    }
   });
   return comment;
 };
@@ -19,6 +22,9 @@ export const loadSingleComment = async (id: string) => {
     where: {
       id,
     },
+    include: {
+      reactions: true,
+    }
   });
   return comment;
 };

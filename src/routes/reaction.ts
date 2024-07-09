@@ -6,6 +6,7 @@ import {
         getAllReactions,
         getSingleReactions,
         createReactions,
+        createReactionsforComments,
         updateReactions,
         deleteReaction,
 } from '../controllers/reaction.controllers';
@@ -15,6 +16,7 @@ import {
 reactionRoute.get( '/', getAllReactions );
 reactionRoute.get( '/:id', getSingleReactions );
 reactionRoute.post( '/', createReactions );
+reactionRoute.post('/comment'), createReactionsforComments;
 reactionRoute.put( '/:id', updateReactions );
 reactionRoute.delete( '/:id', deleteReaction );
 
