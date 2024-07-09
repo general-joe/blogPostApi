@@ -57,6 +57,7 @@ export const getPosts = async () => {
   const posts = await prisma.post.findMany({
     include: {
       comments: true,
+      reactions: true,
     },
   });
   return posts;
@@ -69,6 +70,7 @@ export const getPostById = async (id: string) => {
     },
     include: {
       comments: true,
+      reactions: true,
     },
   });
   return post;
