@@ -12,7 +12,6 @@ export const saveReactions = async (data: RequestDto) => {
     if (!postExist) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Post cannot be found.");
     }
-
     return await prisma.reaction.create({ data: { ...data } });
   } else if ("error" in validate) {
     const errors = validate.error.issues.map(
@@ -32,7 +31,6 @@ export const makeReactions = async (data: RequestDto) => {
     if (!commentExist) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Post cannot be found.");
     }
-
     return await prisma.reaction.create({ data: { ...data } });
   } else if ("error" in validate) {
     const errors = validate.error.issues.map(
