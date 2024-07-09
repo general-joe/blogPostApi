@@ -27,13 +27,7 @@ enum Status {
 
 export const createUser = async (userData: UserRequestDto) => {
   const validateUser = UserSchema.safeParse(userData);
-  if (!validateUser.success) {
-    const errors = validateUser.error.issues.map(
-      ({ message, path }) => `${path}: ${message}`
-    );
-    throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
-  }
-
+  if (validateUser.success) {
     const {
       first_name,
       last_name,
@@ -45,13 +39,13 @@ export const createUser = async (userData: UserRequestDto) => {
       photoUrl,
       status,
     } = userData;
-
+  
     // checking if user exists
     const findUser = await prisma.user.findUnique({ where: { email } });
     if (findUser) {
       throw new HttpException(HttpStatus.BAD_REQUEST, "User Already exist");
     }
-
+  
     try {
       const hashedpsswd = await bcrypt.hash(userData.password);
       if (!hashedpsswd) {
@@ -60,7 +54,7 @@ export const createUser = async (userData: UserRequestDto) => {
           "Password hashing failed"
         );
       }
-
+  
       const newUser = await prisma.user.create({
         data: {
           ...userData,
@@ -68,7 +62,7 @@ export const createUser = async (userData: UserRequestDto) => {
           status: userData.status,
         },
       });
-
+  
       return newUser as UserData;
     } catch (error) {
       const err = error as ErrorResponse;
@@ -77,7 +71,14 @@ export const createUser = async (userData: UserRequestDto) => {
         err.message
       );
     }
-  
+
+  } else {
+  const errors = validateUser.error.issues.map(
+    ({ message, path }) => `${path}: ${message}`
+  );
+  throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
+
+}
 };
 
 export const getUserByEmail = async (

@@ -7,7 +7,6 @@ import {
   loadSingleReactions,
   editReactions,
   removeReactions,
-  lodReactionsByPost
 } from "../helpers/reaction.helpers";
 import { RequestDto } from "../validators/reactionSchema";
 
@@ -79,16 +78,6 @@ export const deleteReaction = async (
     const Reaction = await removeReactions(id);
     res.status(HttpStatus.OK).json({ message: "reaction deleted",Reaction });
 
-  } catch (error: any) {
-    next(new customError(HttpStatus.INTERNAL_SERVER_ERROR, error.toString()));
-  }
-};
-
-export const getReactionsByPost = async (req: Request, res: Response, next: NextFunction) => {
-  const postId = req.params.postId;
-  try {
-    const reactions = await lodReactionsByPost(postId);
-    res.status(HttpStatus.OK).json({message: "reaction fetch by post...", reactions});
   } catch (error: any) {
     next(new customError(HttpStatus.INTERNAL_SERVER_ERROR, error.toString()));
   }
