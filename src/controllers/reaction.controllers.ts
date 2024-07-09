@@ -3,6 +3,7 @@ import { HttpStatus } from "../utils/http-status";
 import customError from "../utils/http-error";
 import {
   saveReactions,
+  makeReactions,
   loadAllReactions,
   loadSingleReactions,
   editReactions,
@@ -18,6 +19,19 @@ export const createReactions = async (
   try {
     const data: RequestDto = req.body;
     const reaction = await saveReactions(data);
+    res.status(HttpStatus.CREATED).json({ reaction });
+  } catch (error: any) {
+    next(new customError(HttpStatus.INTERNAL_SERVER_ERROR, error.toString()));
+  }
+};
+export const createReactionsforComments = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const data: RequestDto = req.body;
+    const reaction = await makeReactions(data);
     res.status(HttpStatus.CREATED).json({ reaction });
   } catch (error: any) {
     next(new customError(HttpStatus.INTERNAL_SERVER_ERROR, error.toString()));
