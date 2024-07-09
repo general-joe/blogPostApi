@@ -7,7 +7,7 @@ import { RequestDto, ReactionSchema } from "../validators/reactionSchema";
 export const saveReactions = async (data: RequestDto ) => {
     const validate = ReactionSchema.safeParse(data);
     if (validate.success) {
-        const postId: string = data.postId;
+        const postId: any = data.postId;
         // Check if post exist...
         const postExist = await prisma.post.findUnique({ where: { id: postId}});
         if (!postExist) {
