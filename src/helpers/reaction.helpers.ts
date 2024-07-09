@@ -29,11 +29,11 @@ export const makeReactions = async (data: RequestDto ) => {
     const validate = ReactionSchema.safeParse(data);
     if (validate.success) {
         const commentId: any = data.commentId;
-        // Check if post exist...
+        // Check if Comment exist...
         const commentExist = await prisma.comment.findUnique({ where: { id: commentId}});
         if (!commentExist) {
             throw new HttpException(
-                HttpStatus.NOT_FOUND, "Post cannot be found."
+                HttpStatus.NOT_FOUND, "Comment cannot be found."
             );
         }
         return await prisma.reaction.create({ data: {...data},});
