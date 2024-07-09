@@ -12,7 +12,9 @@ export const saveReactions = async (data: RequestDto) => {
     if (!postExist) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Post cannot be found.");
     }
-    return await prisma.reaction.create({ data: { ...data } });
+    return await prisma.reaction.create({
+      data: { ...data, userId: data.userId!, commentId: data.commentId! },
+    });
   } else if ("error" in validate) {
     const errors = validate.error.issues.map(
       ({ message, path }) => `${path}: ${message}`
@@ -20,18 +22,21 @@ export const saveReactions = async (data: RequestDto) => {
     throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
   }
 };
+
 export const makeReactions = async (data: RequestDto) => {
   const validate = ReactionSchema.safeParse(data);
   if (validate.success) {
     const commentId: any = data.commentId;
-    // Check if post exist...
-    const commentExist = await prisma.post.findUnique({
+    // Check if Comment exist...
+    const commentExist = await prisma.comment.findUnique({
       where: { id: commentId },
     });
     if (!commentExist) {
-      throw new HttpException(HttpStatus.NOT_FOUND, "Post cannot be found.");
+      throw new HttpException(HttpStatus.NOT_FOUND, "Comment cannot be found.");
     }
-    return await prisma.reaction.create({ data: { ...data } });
+    return await prisma.reaction.create({
+      data: { ...data, userId: data.userId!, commentId: data.commentId ?? "" },
+    });
   } else if ("error" in validate) {
     const errors = validate.error.issues.map(
       ({ message, path }) => `${path}: ${message}`
