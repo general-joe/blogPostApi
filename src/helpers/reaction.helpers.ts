@@ -26,6 +26,28 @@ export const saveReactions = async (data: RequestDto ) => {
         throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "))
     }
 };
+export const makeReactions = async (data: RequestDto ) => {
+    const validate = ReactionSchema.safeParse(data);
+    if (validate.success) {
+        const commentId: any = data.commentId;
+        // Check if post exist...
+        const commentExist = await prisma.post.findUnique({ where: { id: commentId}});
+        if (!commentExist) {
+            throw new HttpException(
+                HttpStatus.NOT_FOUND, "Post cannot be found."
+            );
+        }
+
+        return await prisma.reaction.create({
+            data
+    });
+    } else if ("error" in validate) {
+        const errors = validate.error.issues.map(
+            ({ message, path}) => `${path}: ${message}`
+        );
+        throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "))
+    }
+};
 
 export const loadAllReactions = async () => {
     return await prisma.reaction.findMany({
