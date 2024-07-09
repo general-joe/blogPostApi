@@ -6,19 +6,14 @@ import { RequestDto, ReactionSchema } from "../validators/reactionSchema";
 export const saveReactions = async (data: RequestDto) => {
   const validate = ReactionSchema.safeParse(data);
   if (validate.success) {
-    const postId = data.postId;
+    const postId: any = data.postId;
     // Check if post exist...
     const postExist = await prisma.post.findUnique({ where: { id: postId } });
     if (!postExist) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Post cannot be found.");
     }
 
-    return await prisma.reaction.create({
-      data: {
-        ...data,
-        commentId: data.commentId || "",
-      },
-    });
+    return await prisma.reaction.create({ data: { ...data } });
   } else if ("error" in validate) {
     const errors = validate.error.issues.map(
       ({ message, path }) => `${path}: ${message}`
@@ -38,9 +33,7 @@ export const makeReactions = async (data: RequestDto) => {
       throw new HttpException(HttpStatus.NOT_FOUND, "Post cannot be found.");
     }
 
-    return await prisma.reaction.create({
-      data,
-    });
+    return await prisma.reaction.create({ data: { ...data } });
   } else if ("error" in validate) {
     const errors = validate.error.issues.map(
       ({ message, path }) => `${path}: ${message}`
