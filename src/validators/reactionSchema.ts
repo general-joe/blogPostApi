@@ -1,4 +1,4 @@
-import { nullable, z } from 'zod';
+import { z } from 'zod';
 
 // Define the enum for type
 const ReactionType = z.enum(['LIKES', 'DISLIKES']);

@@ -15,13 +15,13 @@ export const saveReactions = async (data: RequestDto ) => {
                 HttpStatus.NOT_FOUND, "Post cannot be found."
             );
         }
-
         return await prisma.reaction.create({ data: {...data}, });
+
     } else if ("error" in validate) {
         const errors = validate.error.issues.map(
             ({ message, path}) => `${path}: ${message}`
         );
-        throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "))
+        throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
     }
 };
 export const makeReactions = async (data: RequestDto ) => {
@@ -35,13 +35,13 @@ export const makeReactions = async (data: RequestDto ) => {
                 HttpStatus.NOT_FOUND, "Post cannot be found."
             );
         }
-
         return await prisma.reaction.create({ data: {...data},});
+        
     } else if ("error" in validate) {
         const errors = validate.error.issues.map(
             ({ message, path}) => `${path}: ${message}`
         );
-        throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "))
+        throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
     }
 };
 
