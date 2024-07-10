@@ -1,6 +1,5 @@
 import { Request, Response, NextFunction } from "express";
 import { HttpStatus } from "../utils/http-status";
-import customError from "../utils/http-error";
 import { ErrorResponse } from "../utils/types";
 import {
   saveComment,
@@ -82,8 +81,14 @@ export const updateComment = async (
     const data = req.body;
     const comment = await editComment(id, data);
     res.status(HttpStatus.OK).json({ message: "comment Updated", comment });
-  } catch (error: any) {
-    next(new customError(500, error.toString()));
+  } catch (error) {
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
   }
 };
 
