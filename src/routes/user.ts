@@ -9,6 +9,7 @@ import {
   logout,getUserProfile
 } from "../controllers/user";
 import { validatePayload } from "../middlewares/validate-payload";
+import upload from "../utils/multer";
 const userRouter = Router();
 
 userRouter.post("/signup", validatePayload("user"), signUp);
@@ -17,7 +18,7 @@ userRouter.post("/logout", logout);
 userRouter.get("/", getUsers);
 userRouter.get("/profile", getUserProfile);
 userRouter.get("/:id", getUserById);
-userRouter.patch("/:id", updateUser);
+userRouter.patch("/:id",upload.single('photoUrl'), updateUser);
 userRouter.delete("/:id", deleteUser);
 
 export default userRouter;
