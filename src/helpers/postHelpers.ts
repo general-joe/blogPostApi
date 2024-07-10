@@ -63,6 +63,7 @@ export const getPosts = async () => {
       category: true,
     },
   });
+
   return posts;
 };
 

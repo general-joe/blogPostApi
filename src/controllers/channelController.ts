@@ -18,7 +18,7 @@ export const saveChannel = async (
 ) => {
   try {
     const data = req.body satisfies channelRequestDto;
-    //check if the channel exists using the name
+
     const channel = await makeChannel(data);
     res.status(HttpStatus.CREATED).json({ channel });
   } catch (error) {
@@ -39,9 +39,15 @@ export const getAllChannels = async (
 ) => {
   try {
     const channel = await getChannels();
-    res.status(200).json(channel);
+    res.status(HttpStatus.OK).json(channel);
   } catch (error) {
-    next(error);
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
   }
 };
 
@@ -53,9 +59,15 @@ export const getChannel = async (
   try {
     const { id } = req.params;
     const channel = await getChannelById(id);
-    res.status(200).json(channel);
+    res.status(HttpStatus.OK).json(channel);
   } catch (error) {
-    next(error);
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
   }
 };
 
@@ -69,10 +81,16 @@ export const updateChannelById = async (
     const data = req.body;
     const channel = await updateChannel(id, data);
     res
-      .status(200)
+      .status(HttpStatus.OK)
       .json({ message: "Channel updated successfully", channel: channel });
   } catch (error) {
-    next(error);
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
   }
 };
 
@@ -85,9 +103,15 @@ export const deleteChannelById = async (
     const { id } = req.params;
     const channel = await deleteChannel(id);
     res
-      .status(200)
+      .status(HttpStatus.OK)
       .json({ message: "Channel deleted successfully", channel: channel });
   } catch (error) {
-    next(error);
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
   }
 };
