@@ -18,7 +18,7 @@ export const saveChannel = async (
 ) => {
   try {
     const data = req.body satisfies channelRequestDto;
-    //check if the channel exists using the name
+
     const channel = await makeChannel(data);
     res.status(HttpStatus.CREATED).json({ channel });
   } catch (error) {
