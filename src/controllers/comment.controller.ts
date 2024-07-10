@@ -10,7 +10,7 @@ import {
   loadCommentByPostId,
 } from "../helpers/comment";
 import { commentRequestDto } from "../validators/commentSchema";
-import HttpException from "../utils/http-error";
+
 
 export const createComment = async (
   req: Request,
