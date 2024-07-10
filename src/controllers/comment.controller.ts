@@ -11,7 +11,6 @@ import {
 } from "../helpers/comment";
 import { commentRequestDto } from "../validators/commentSchema";
 
-
 export const createComment = async (
   req: Request,
   res: Response,
@@ -23,6 +22,7 @@ export const createComment = async (
     const comment = await saveComment(data);
     res.status(HttpStatus.OK).json({ comment });
   } catch (error: any) {
+    console.log(error);
     next(new HttpException(500, error.toString()));
   }
 };
@@ -32,8 +32,9 @@ export const getComment = async (
   res: Response,
   next: NextFunction
 ) => {
+  const id = req.body;
   try {
-    const comment = await loadAllComment();
+    const comment = await loadAllComment(id);
     res.status(HttpStatus.OK).json({ comment });
   } catch (error: any) {
     next(new HttpException(500, error.toString()));
@@ -54,20 +55,20 @@ export const getSingleComment = async (
   }
 };
 
-export const getCommentByPostId = async(
+export const getCommentByPostId = async (
   req: Request,
   res: Response,
   next: NextFunction
-)=>{
-  try{
+) => {
+  try {
     const { postId } = req.params;
+    console.log(postId);
     const comment = await loadCommentByPostId(postId);
     res.status(HttpStatus.OK).json({ comment });
-
-  }catch(error: any){
+  } catch (error: any) {
     next(new HttpException(500, error.toString()));
   }
-}
+};
 
 export const updateComment = async (
   req: Request,
