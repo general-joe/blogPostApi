@@ -75,8 +75,9 @@ export const updateReactions = async (
     const { id } = req.params;
     const data = req.body;
     const Reactions = await editReactions(id, data);
-    res.status(HttpStatus.OK).json({ message: "reaction Updated...", Reactions});
-
+    res
+      .status(HttpStatus.OK)
+      .json({ message: "reaction Updated...", Reactions });
   } catch (error: any) {
     next(new customError(HttpStatus.INTERNAL_SERVER_ERROR, error.toString()));
   }
@@ -90,8 +91,7 @@ export const deleteReaction = async (
   try {
     const { id } = req.params;
     const Reaction = await removeReactions(id);
-    res.status(HttpStatus.OK).json({ message: "reaction deleted",Reaction });
-
+    res.status(HttpStatus.OK).json({ message: "reaction deleted", Reaction });
   } catch (error: any) {
     next(new customError(HttpStatus.INTERNAL_SERVER_ERROR, error.toString()));
   }

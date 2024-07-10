@@ -5,13 +5,33 @@ import { RequestDto, ReactionSchema } from "../validators/reactionSchema";
 
 export const saveReactions = async (data: RequestDto) => {
   const validate = ReactionSchema.safeParse(data);
+
   if (validate.success) {
     const postId: any = data.postId;
     // Check if post exist...
-    const postExist = await prisma.post.findUnique({ where: { id: postId } });
+    const postExist = await prisma.post.findUnique({
+      where: { id: postId },
+      include: { reactions: true },
+    });
+
     if (!postExist) {
       throw new HttpException(HttpStatus.NOT_FOUND, "Post cannot be found.");
     }
+    let reactionExist = postExist.reactions.map((reaction) => {
+      //return reaction where userId is equal to data.userId
+      return reaction.userId;
+    });
+    console.log("what is this", reactionExist);
+
+    if (reactionExist.length > 0 && reactionExist.includes(data.userId)) {
+      console.log("what is this", reactionExist);
+      const removedUser = await prisma.reaction.deleteMany({
+        where: { userId: data.userId },
+      });
+
+      throw new HttpException(HttpStatus.NOT_FOUND, "User has liked already!");
+    }
+
     return await prisma.reaction.create({
       data: { ...data, userId: data.userId!, commentId: data.commentId! },
     });
