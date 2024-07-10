@@ -8,6 +8,7 @@ import { UserRequestDto } from "../validators/userSchema";
 import HttpException from "../utils/http-error";
 import { ErrorResponse } from "../utils/types";
 import { UserPayload, setInvalidToken, signToken } from "../utils/jsonwebtoken";
+import cloudinary from "../utils/cloudinary";
 
 interface UserData {
   id?: string;
@@ -145,6 +146,19 @@ export const updateUser = async (
   const userId = req.params.id;
   const userData = req.body;
   try {
+    const data = req.body satisfies UserRequestDto;
+    const photo = req.file ? req.file.path : undefined;
+
+    if (photo) {
+      const uploaded = await cloudinary.uploader.upload(photo, {
+        folder: "profile/",
+      });
+      if (uploaded) {
+        data.photoUrl = uploaded.secure_url;
+        data.photoKey = uploaded.public_id;
+      }
+    }
+
     if (userData.password) {
       userData.password = await bcrypt.hash(userData.password);
     }
@@ -161,16 +175,20 @@ export const updateUser = async (
   }
 };
 
-export const deleteUser = async (req: Request, res: Response) => {
+export const deleteUser = async (req: Request, res: Response,next:NextFunction) => {
   const userId = req.params.id;
   try {
     await userHelper.deleteUser(userId);
     res
-      .status(HttpStatus.CREATED)
+      .status(HttpStatus.NO_CONTENT)
       .json({ message: "User deleted successfully" });
   } catch (error) {
-    console.error("Error deleting user:", error);
-    throw new Error("Error deleting user");
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      ))
   }
 };
 
