@@ -40,10 +40,6 @@ export const loadAllComment = async (id: string) => {
     },
     include: {
       reactions: true,
-<<<<<<< HEAD
-      user: true,
-=======
->>>>>>> 7014d327d7bb768186ad13070e62128db3641fa4
     },
   });
   return comment;
