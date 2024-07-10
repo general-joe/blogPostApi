@@ -18,7 +18,7 @@ userRouter.post("/logout", logout);
 userRouter.get("/", getUsers);
 userRouter.get("/profile", getUserProfile);
 userRouter.get("/:id", getUserById);
-userRouter.patch("/:id",upload.single('photoUrl'), updateUser);
+userRouter.patch("/:id",upload.single('photoUrl'),validatePayload("user"), updateUser);
 userRouter.delete("/:id", deleteUser);
 
 export default userRouter;
