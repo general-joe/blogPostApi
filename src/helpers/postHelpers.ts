@@ -66,7 +66,6 @@ export const getPosts = async () => {
 
   return posts;
 };
-
 export const getPostById = async (id: string) => {
   //get a post by id and populate the comments and reactions
   const post = await prisma.post.findUnique({
@@ -75,10 +74,10 @@ export const getPostById = async (id: string) => {
     },
     include: {
       user: true,
+      category: true,
+      channel: true,
       comments: true,
       reactions: true,
-      channel: true,
-      category: true,
     },
   });
   return post;
