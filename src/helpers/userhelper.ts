@@ -25,15 +25,13 @@ enum Status {
   REMOVED = "REMOVED",
 }
 
-export const createUser = async (
-  userData: UserRequestDto
-): Promise<UserData> => {
+export const createUser = async (userData: UserRequestDto) => {
   const validateUser = UserSchema.safeParse(userData);
   if (!validateUser.success) {
-    throw new HttpException(
-      HttpStatus.NOT_FOUND,
-      "User for this Post not found. "
+    const errors = validateUser.error.issues.map(
+      ({ message, path }) => `${path}: ${message}`
     );
+    throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
   }
 
   const {
@@ -48,12 +46,6 @@ export const createUser = async (
     status,
   } = userData;
 
-  if (!first_name || !last_name || !email || !password || !description) {
-    throw new HttpException(
-      HttpStatus.BAD_REQUEST,
-      "Provide all required fields"
-    );
-  }
   // checking if user exists
   const findUser = await prisma.user.findUnique({ where: { email } });
   if (findUser) {
@@ -79,16 +71,15 @@ export const createUser = async (
 
     return newUser as UserData;
   } catch (error) {
-   const err =error as ErrorResponse
+    const err = error as ErrorResponse;
     throw new HttpException(
       err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-      err.message)
+      err.message
+    );
   }
 };
 
-export const getUserByEmail = async (
-  email: string
-): Promise<UserData | null> => {
+export const getUserByEmail = async (email: string) => {
   try {
     const user = await prisma.user.findUnique({ where: { email } });
     return user as UserData | null;
@@ -98,21 +89,20 @@ export const getUserByEmail = async (
   }
 };
 
-export const getAllUsers = async (): Promise<UserData[]> => {
+export const getAllUsers = async () => {
   try {
     const users = await prisma.user.findMany();
-    console.log("Fetched Users:", users);
     return users as UserData[];
   } catch (error) {
-    console.error("error fetching users");
-    throw error;
+    const err = error as ErrorResponse;
+    throw new HttpException(err.status || HttpStatus.BAD_REQUEST, err.message);
   }
 };
 
 export const updateUser = async (
   userId: string,
   userData: Partial<UserData>
-): Promise<UserData> => {
+) => {
   try {
     const updateUser = await prisma.user.update({
       where: { id: userId },
@@ -120,26 +110,29 @@ export const updateUser = async (
     });
     return updateUser as UserData;
   } catch (error) {
-    console.error("Error updating user:", error);
-    throw error;
+    const err = error as ErrorResponse;
+    throw new HttpException(
+      err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+      err.message || "Failed to update user"
+    );
   }
 };
 
-export const deleteUser = async (userId: string): Promise<void> => {
+export const deleteUser = async (userId: string) => {
   try {
     await prisma.user.delete({ where: { id: userId } });
   } catch (error) {
-    console.error("error deleting user", error);
-    throw error;
+    const err = error as ErrorResponse;
+    throw new HttpException(err.status || HttpStatus.BAD_REQUEST, err.message);
   }
 };
 
-export const getUserById = async (id: string): Promise<UserData | null> => {
+export const getUserById = async (id: string) => {
   try {
     const user = await prisma.user.findUnique({ where: { id } });
     return user as UserData | null;
   } catch (error) {
-    console.error("Error fetching user by ID", error);
-    throw error;
+    const err = error as ErrorResponse;
+    throw new HttpException(err.status || HttpStatus.BAD_REQUEST, err.message);
   }
 };
