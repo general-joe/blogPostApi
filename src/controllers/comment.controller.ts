@@ -1,12 +1,13 @@
 import { Request, Response, NextFunction } from "express";
 import { HttpStatus } from "../utils/http-status";
-import customError from "../utils/http-error";
+import HttpException from "../utils/http-error";
 import {
   saveComment,
   loadAllComment,
   loadSingleComment,
   editComment,
   removeComment,
+  loadCommentByPostId,
 } from "../helpers/comment";
 
 export const createComment = async (
@@ -19,7 +20,7 @@ export const createComment = async (
     const comment = await saveComment(data);
     res.status(HttpStatus.OK).json({ comment });
   } catch (error: any) {
-    next(new customError(500, error.toString()));
+    next(new HttpException(500, error.toString()));
   }
 };
 
@@ -32,7 +33,7 @@ export const getComment = async (
     const comment = await loadAllComment();
     res.status(HttpStatus.OK).json({ comment });
   } catch (error: any) {
-    next(new customError(500, error.toString()));
+    next(new HttpException(500, error.toString()));
   }
 };
 
@@ -46,9 +47,24 @@ export const getSingleComment = async (
     const comment = await loadSingleComment(id);
     res.status(HttpStatus.OK).json({ comment });
   } catch (error: any) {
-    next(new customError(500, error.toString()));
+    next(new HttpException(500, error.toString()));
   }
 };
+
+export const getCommentByPostId = async(
+  req: Request,
+  res: Response,
+  next: NextFunction
+)=>{
+  try{
+    const { postId } = req.params;
+    const comment = await loadCommentByPostId(postId);
+    res.status(HttpStatus.OK).json({ comment });
+
+  }catch(error: any){
+    next(new HttpException(500, error.toString()));
+  }
+}
 
 export const updateComment = async (
   req: Request,
@@ -61,7 +77,7 @@ export const updateComment = async (
     const comment = await editComment(id, data);
     res.status(HttpStatus.OK).json({ message: "comment Updated", comment });
   } catch (error: any) {
-    next(new customError(500, error.toString()));
+    next(new HttpException(500, error.toString()));
   }
 };
 
@@ -75,6 +91,6 @@ export const deleteComment = async (
     const comment = await removeComment(id);
     res.status(HttpStatus.OK).json({ message: "comment deleted", comment });
   } catch (error: any) {
-    next(new customError(500, error.toString()));
+    next(new HttpException(500, error.toString()));
   }
 };

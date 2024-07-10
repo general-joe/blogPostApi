@@ -7,6 +7,8 @@ commentRouter.post("/create", comment.createComment)
 commentRouter.put("/:id", comment.updateComment)
 commentRouter.get("/:id", comment.getSingleComment)
 commentRouter.get("/", comment.getComment)
+commentRouter.get("/:post", comment.getCommentByPostId)
 commentRouter.delete("/:id", comment.deleteComment )
+
 
 export default router;
