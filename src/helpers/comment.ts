@@ -7,15 +7,13 @@ export const saveComment = async (data: any) => {
   await prisma.post.findUnique({
     where: {
       id: data.postId,
-    }
-    
-  })
+    },
+  });
   const comment = await prisma.comment.create({
     data,
   });
   return comment;
 };
-  
 
 export const loadAllComment = async (id: string) => {
   //find all comment related to a post using the post id
@@ -44,14 +42,14 @@ export const loadSingleComment = async (id: string) => {
   return comment;
 };
 
-export const loadCommentByPostId = async(postId: string)=>{
+export const loadCommentByPostId = async (postId: string) => {
   const comment = await prisma.post.findUnique({
     where: {
       id: postId,
-    }
-  })
+    },
+  });
   return comment;
-}
+};
 
 export const editComment = async (id: string, data: any) => {
   const comment = await prisma.comment.update({
