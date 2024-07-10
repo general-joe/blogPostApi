@@ -6,7 +6,8 @@ import * as comment from "../controllers/comment.controller";
 commentRouter.post("/create", comment.createComment);
 commentRouter.put("/:id", comment.updateComment);
 commentRouter.get("/:id", comment.getSingleComment);
-commentRouter.get("/postComment/:id", comment.getComment);
+commentRouter.get("/", comment.getComment);
+commentRouter.get("/:post", comment.getCommentByPostId);
 commentRouter.delete("/:id", comment.deleteComment);
 
 export default router;
