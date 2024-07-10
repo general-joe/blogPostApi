@@ -9,6 +9,8 @@ import {
   removeComment,
   loadCommentByPostId,
 } from "../helpers/comment";
+import { commentRequestDto } from "../validators/commentSchema";
+import HttpException from "../utils/http-error";
 
 export const createComment = async (
   req: Request,
@@ -16,7 +18,8 @@ export const createComment = async (
   next: NextFunction
 ) => {
   try {
-    const data: any = req.body;
+    const data = req.body satisfies commentRequestDto;
+
     const comment = await saveComment(data);
     res.status(HttpStatus.OK).json({ comment });
   } catch (error: any) {

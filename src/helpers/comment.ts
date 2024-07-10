@@ -1,4 +1,7 @@
 import prisma from "../utils/prisma";
+import { HttpStatus } from "../utils/http-status";
+import HttpException from "../utils/http-error";
+import { commentRequestDto, commentSchema } from "../validators/commentSchema";
 
 export const saveComment = async (data: any) => {
   await prisma.post.findUnique({
@@ -19,7 +22,7 @@ export const loadAllComment = async () => {
     orderBy: [{ createdAt: "desc" }],
     include: {
       reactions: true,
-    }
+    },
   });
   return comment;
 };
@@ -31,7 +34,7 @@ export const loadSingleComment = async (id: string) => {
     },
     include: {
       reactions: true,
-    }
+    },
   });
   return comment;
 };
