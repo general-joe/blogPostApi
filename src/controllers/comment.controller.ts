@@ -10,7 +10,14 @@ import {
   loadCommentByPostId,
 } from "../helpers/comment";
 import { commentRequestDto } from "../validators/commentSchema";
-
+import { UserPayload } from "../utils/jsonwebtoken";
+declare global {
+  namespace Express {
+      interface Request {
+          post?: any; 
+      }
+  }
+}
 
 export const createComment = async (
   req: Request,
@@ -62,7 +69,10 @@ export const getCommentByPostId = async(
   try{
     const { postId } = req.params;
     const comment = await loadCommentByPostId(postId);
-    res.status(HttpStatus.OK).json({ comment });
+    res.status(HttpStatus.OK).json({
+      comment,
+      userId: req.post.userId
+    });
 
   }catch(error: any){
     next(new HttpException(500, error.toString()));
