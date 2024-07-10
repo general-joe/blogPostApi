@@ -3,33 +3,19 @@ import { HttpStatus } from "../utils/http-status";
 import HttpException from "../utils/http-error";
 import { commentRequestDto, commentSchema } from "../validators/commentSchema";
 
-export const saveComment = async (data: commentRequestDto) => {
-  const validate = commentSchema.safeParse(data);
-
-  if (validate.success) {
-    const { description } = data;
-    const descriptionExist = await prisma.comment.findFirst({
-      where: { description },
-    });
-
-    if (!descriptionExist) {
-      throw new HttpException(
-        HttpStatus.BAD_REQUEST,
-        "No description for this comment"
-      );
+export const saveComment = async (data: any) => {
+  await prisma.post.findUnique({
+    where: {
+      id: data.postId,
     }
-
-    return await prisma.comment.create({
-      data,
-    });
-  } else {
-    const errors = validate.error.issues.map(
-      ({ message, path }) => `${path}: ${message}`
-    );
-
-    throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
-  }
+    
+  })
+  const comment = await prisma.comment.create({
+    data,
+  });
+  return comment;
 };
+  
 
 export const loadAllComment = async () => {
   const comment = await prisma.comment.findMany({
@@ -52,6 +38,15 @@ export const loadSingleComment = async (id: string) => {
   });
   return comment;
 };
+
+export const loadCommentByPostId = async(postId: string)=>{
+  const comment = await prisma.post.findUnique({
+    where: {
+      id: postId,
+    }
+  })
+  return comment;
+}
 
 export const editComment = async (id: string, data: any) => {
   const comment = await prisma.comment.update({

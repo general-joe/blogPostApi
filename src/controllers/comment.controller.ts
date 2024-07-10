@@ -1,12 +1,13 @@
 import { Request, Response, NextFunction } from "express";
 import { HttpStatus } from "../utils/http-status";
-import { ErrorResponse } from "../utils/types";
+import HttpException from "../utils/http-error";
 import {
   saveComment,
   loadAllComment,
   loadSingleComment,
   editComment,
   removeComment,
+  loadCommentByPostId,
 } from "../helpers/comment";
 import { commentRequestDto } from "../validators/commentSchema";
 import HttpException from "../utils/http-error";
@@ -21,14 +22,8 @@ export const createComment = async (
 
     const comment = await saveComment(data);
     res.status(HttpStatus.OK).json({ comment });
-  } catch (error) {
-    const err = error as ErrorResponse;
-    next(
-      new HttpException(
-        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-        err.message
-      )
-    );
+  } catch (error: any) {
+    next(new HttpException(500, error.toString()));
   }
 };
 
@@ -40,14 +35,8 @@ export const getComment = async (
   try {
     const comment = await loadAllComment();
     res.status(HttpStatus.OK).json({ comment });
-  } catch (error) {
-    const err = error as ErrorResponse;
-    next(
-      new HttpException(
-        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-        err.message
-      )
-    );
+  } catch (error: any) {
+    next(new HttpException(500, error.toString()));
   }
 };
 
@@ -60,16 +49,25 @@ export const getSingleComment = async (
     const { id } = req.params;
     const comment = await loadSingleComment(id);
     res.status(HttpStatus.OK).json({ comment });
-  } catch (error) {
-    const err = error as ErrorResponse;
-    next(
-      new HttpException(
-        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-        err.message
-      )
-    );
+  } catch (error: any) {
+    next(new HttpException(500, error.toString()));
   }
 };
+
+export const getCommentByPostId = async(
+  req: Request,
+  res: Response,
+  next: NextFunction
+)=>{
+  try{
+    const { postId } = req.params;
+    const comment = await loadCommentByPostId(postId);
+    res.status(HttpStatus.OK).json({ comment });
+
+  }catch(error: any){
+    next(new HttpException(500, error.toString()));
+  }
+}
 
 export const updateComment = async (
   req: Request,
@@ -81,14 +79,8 @@ export const updateComment = async (
     const data = req.body;
     const comment = await editComment(id, data);
     res.status(HttpStatus.OK).json({ message: "comment Updated", comment });
-  } catch (error) {
-    const err = error as ErrorResponse;
-    next(
-      new HttpException(
-        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-        err.message
-      )
-    );
+  } catch (error: any) {
+    next(new HttpException(500, error.toString()));
   }
 };
 
@@ -101,13 +93,7 @@ export const deleteComment = async (
     const { id } = req.params;
     const comment = await removeComment(id);
     res.status(HttpStatus.OK).json({ message: "comment deleted", comment });
-  } catch (error) {
-    const err = error as ErrorResponse;
-    next(
-      new HttpException(
-        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
-        err.message
-      )
-    );
+  } catch (error: any) {
+    next(new HttpException(500, error.toString()));
   }
 };
