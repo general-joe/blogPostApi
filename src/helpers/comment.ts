@@ -1,10 +1,34 @@
 import prisma from "../utils/prisma";
+import { HttpStatus } from "../utils/http-status";
+import HttpException from "../utils/http-error";
+import { commentRequestDto, commentSchema } from "../validators/commentSchema";
 
-export const saveComment = async (data: any) => {
-  const comment = await prisma.comment.create({
-    data,
-  });
-  return comment;
+export const saveComment = async (data: commentRequestDto) => {
+  const validate = commentSchema.safeParse(data);
+
+  if (validate.success) {
+    const { description } = data;
+    const descriptionExist = await prisma.comment.findFirst({
+      where: { description },
+    });
+
+    if (!descriptionExist) {
+      throw new HttpException(
+        HttpStatus.BAD_REQUEST,
+        "No description for this comment"
+      );
+    }
+
+    return await prisma.comment.create({
+      data,
+    });
+  } else {
+    const errors = validate.error.issues.map(
+      ({ message, path }) => `${path}: ${message}`
+    );
+
+    throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
+  }
 };
 
 export const loadAllComment = async () => {
@@ -12,7 +36,7 @@ export const loadAllComment = async () => {
     orderBy: [{ createdAt: "desc" }],
     include: {
       reactions: true,
-    }
+    },
   });
   return comment;
 };
@@ -24,7 +48,7 @@ export const loadSingleComment = async (id: string) => {
     },
     include: {
       reactions: true,
-    }
+    },
   });
   return comment;
 };

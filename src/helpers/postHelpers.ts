@@ -60,6 +60,7 @@ export const getPosts = async () => {
       reactions: true,
     },
   });
+
   return posts;
 };
 

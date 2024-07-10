@@ -50,8 +50,15 @@ export const getAllPosts = async (
   try {
     const posts = await getPosts();
     res.status(HttpStatus.OK).json({ posts });
+    
   } catch (error) {
-    next(error);
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
   }
 };
 
@@ -65,7 +72,13 @@ export const getPost = async (
     const post = await getPostById(id);
     res.status(HttpStatus.OK).json({ post });
   } catch (error) {
-    next(error);
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
   }
 };
 
@@ -82,7 +95,13 @@ export const updatePostById = async (
       .status(HttpStatus.CREATED)
       .json({ message: "Post updated successfully", post });
   } catch (error) {
-    next(error);
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
   }
 };
 
@@ -98,6 +117,12 @@ export const deletePostById = async (
       .status(HttpStatus.CREATED)
       .json({ message: "Post deleted successfully", post });
   } catch (error) {
-    next(error);
+    const err = error as ErrorResponse;
+    next(
+      new HttpException(
+        err.status || HttpStatus.INTERNAL_SERVER_ERROR,
+        err.message
+      )
+    );
   }
 };
