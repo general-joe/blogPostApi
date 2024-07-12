@@ -6,8 +6,7 @@ class HttpException extends Error {
       super(message.message);
       this.stack = message.stack;
     } else {
-      super(message? message.toString(): ''); // Use toString() to handle unknown type safely
-      this.name = " ";
+      super(message.toString()); // Use toString() to handle unknown type safely
     }
 
     this.status = status;
