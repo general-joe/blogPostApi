@@ -54,22 +54,28 @@ export const makePost = async (data: PostRequestDto) => {
 };
 //This to include comments in the post
 export const getPosts = async () => {
+  //get all posts and pupute the comments, reactions and channel
   const posts = await prisma.post.findMany({
     include: {
       comments: true,
       reactions: true,
+      channel: true,
+      category: true,
     },
   });
 
   return posts;
 };
-
 export const getPostById = async (id: string) => {
+  //get a post by id and populate the comments and reactions
   const post = await prisma.post.findUnique({
     where: {
       id,
     },
     include: {
+      user: true,
+      category: true,
+      channel: true,
       comments: true,
       reactions: true,
     },

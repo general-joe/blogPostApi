@@ -3,38 +3,43 @@ import { HttpStatus } from "../utils/http-status";
 import HttpException from "../utils/http-error";
 import { commentRequestDto, commentSchema } from "../validators/commentSchema";
 
-export const saveComment = async (data: commentRequestDto) => {
-  const validate = commentSchema.safeParse(data);
-
-  if (validate.success) {
-    const { description } = data;
-    const descriptionExist = await prisma.comment.findFirst({
-      where: { description },
+export const saveComment = async (data: any) => {
+  if (data.postId) {
+    const exists = await prisma.post.findUnique({
+      where: {
+        id: data.postId,
+      },
     });
-
-    if (!descriptionExist) {
-      throw new HttpException(
-        HttpStatus.BAD_REQUEST,
-        "No description for this comment"
-      );
+    if (!exists) {
+      throw new HttpException(HttpStatus.BAD_REQUEST, "Post ID not Exits");
     }
-
-    return await prisma.comment.create({
-      data,
-    });
-  } else {
-    const errors = validate.error.issues.map(
-      ({ message, path }) => `${path}: ${message}`
-    );
-
-    throw new HttpException(HttpStatus.BAD_REQUEST, errors.join(". "));
   }
+  if (data.commentId) {
+    const exists = await prisma.comment.findUnique({
+      where: {
+        id: data.commentId,
+      },
+    });
+    if (!exists) {
+      throw new HttpException(HttpStatus.BAD_REQUEST, "Comment ID not Exits");
+    }
+  }
+
+  const comment = await prisma.comment.create({
+    data,
+  });
+  return comment;
 };
 
-export const loadAllComment = async () => {
+export const loadAllComment = async (id: string) => {
+  //find all comment related to a post using the post id
   const comment = await prisma.comment.findMany({
     orderBy: [{ createdAt: "desc" }],
+    where: {
+      postId: id,
+    },
     include: {
+      user: true,
       reactions: true,
     },
   });
@@ -42,12 +47,34 @@ export const loadAllComment = async () => {
 };
 
 export const loadSingleComment = async (id: string) => {
-  const comment = await prisma.comment.findUnique({
+  //find all comment related to a post using the post id
+  const comment = await prisma.comment.findMany({
     where: {
-      id,
+      postId: id,
     },
     include: {
-      reactions: true,
+      user: true,
+    },
+  });
+  console.log("Hello comment routes");
+  return comment;
+};
+
+export const loadCommentByPostId = async (postId: string) => {
+  console.log(postId);
+
+  const comment = await prisma.comment.findMany({
+    where: {
+      postId,
+    },
+    include: {
+      user: true,
+      comments: {
+        include: {
+          user: true,
+          reactions: true,
+        },
+      },
     },
   });
   return comment;
