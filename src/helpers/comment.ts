@@ -53,7 +53,7 @@ export const loadSingleComment = async (id: string) => {
   return comment;
 };
 
-export const editComment = async (id: string, data: any) => {
+export const editComment = async (id: string, data: commentRequestDto) => {
   const comment = await prisma.comment.update({
     where: {
       id,

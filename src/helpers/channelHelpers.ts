@@ -10,31 +10,30 @@ export const makeChannel = async (data: channelRequestDto) => {
     //The data contains name
     const { name } = data;
     // Check if the channel already exists
-     const channelExists = await prisma.channel.findFirst({
-    where: { name: name },
+    const channelExists = await prisma.channel.findFirst({
+      where: { name: name },
     });
     if (channelExists) {
       throw new HttpException(HttpStatus.FOUND, "This channel already exist");
     }
-  
-  //if the channel doesn't exist, then proceed to create the channel
 
-  const channel = await prisma.channel.create({
-    data,
-  });
-  return channel;
-}else if("error" in validate){
-  const errors = validate.error.issues.map(
-    ({message, path})=>`${path}: ${message}`
-  );
-  throw new HttpException(HttpStatus.BAD_REQUEST, errors.join("."));
-}
+    //if the channel doesn't exist, then proceed to create the channel
+
+    const channel = await prisma.channel.create({
+      data,
+    });
+    return channel;
+  } else if ("error" in validate) {
+    const errors = validate.error.issues.map(
+      ({ message, path }) => `${path}: ${message}`
+    );
+    throw new HttpException(HttpStatus.BAD_REQUEST, errors.join("."));
+  }
 };
 
 export const getChannels = async () => {
   const channels = await prisma.channel.findMany();
   return channels;
-
 };
 
 export const getChannelById = async (id: string) => {
@@ -46,7 +45,7 @@ export const getChannelById = async (id: string) => {
   return channel;
 };
 
-export const updateChannel = async (id: string, data: any) => {
+export const updateChannel = async (id: string, data: channelRequestDto) => {
   const validate = channel_schema.parse(data);
   const channel = await prisma.channel.update({
     where: {

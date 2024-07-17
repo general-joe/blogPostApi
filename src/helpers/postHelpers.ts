@@ -77,7 +77,7 @@ export const getPostById = async (id: string) => {
   return post;
 };
 
-export const updatePost = async (id: string, data: any) => {
+export const updatePost = async (id: string, data: PostRequestDto) => {
   const validate = PostSchema.parse(data);
   const post = await prisma.post.update({
     where: {
